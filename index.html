@@ -1,1580 +1,1795 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ира Мешич — Портфолио</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-0: #040916;
-      --bg-1: #071329;
-      --bg-2: #0c1d3d;
-      --card-bg: rgba(11, 24, 48, 0.78);
-      --card-border: rgba(147, 197, 253, 0.2);
-      --ice: #7dd3fc;
-      --ice-bright: #e0f2fe;
-      --blue-glow: #38bdf8;
-      --crimson: #f43f5e;
-      --crimson-dark: #e11d48;
-      --crimson-glow: rgba(244, 63, 94, 0.42);
-      --text: #f8fafc;
-      --muted: #9eb5d4;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-0);
-      overflow-x: hidden;
-    }
-    body {
-      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      touch-action: pan-y;
-    }
-
-    /* ===== ЭКРАН ЗАГРУЗКИ (ПРЕЛОАДЕР) ===== */
-    .preloader {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: radial-gradient(circle at 50% 42%, #0c1f42 0%, #040916 70%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
-    .preloader.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .loader-box {
-      position: relative;
-      width: 112px;
-      height: 152px;
-      border-radius: 22px;
-      border: 1.5px solid rgba(125, 211, 252, 0.3);
-      background: rgba(10, 22, 46, 0.85);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 42px rgba(56, 189, 248, 0.22), inset 0 0 24px rgba(244, 63, 94, 0.08);
-      overflow: hidden;
-    }
-    .loader-box::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--blue-glow), var(--crimson));
-    }
-    .loader-initials {
-      font-family: "Unbounded", sans-serif;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: #fff;
-    }
-    .loader-initials span {
-      color: var(--crimson);
-    }
-    .loader-sub {
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ice);
-      margin-top: 4px;
-    }
-    .loader-pct {
-      font-family: "Unbounded", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .loader-caption {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ===== ПОЛОСКА ПРОГРЕССА СКРОЛЛА ===== */
-    .scroll-progress {
-      position: fixed;
-      top: 0; left: 0; height: 3px; width: 0%;
-      z-index: 90;
-      background: linear-gradient(90deg, var(--blue-glow), var(--ice), var(--crimson));
-      box-shadow: 0 0 12px var(--crimson-glow);
-    }
-
-    /* ===== ФОН: АВАТАРКА (20%), СЕВЕРНОЕ СИЯНИЕ, СНЕГ, ГИРЛЯНДА ===== */
-    .avatar-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background-size: cover;
-      background-position: center 20%;
-      background-repeat: no-repeat;
-      opacity: 0.20;
-      filter: saturate(0.85) contrast(1.06);
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
-      mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
-    }
-
-    .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .aurora-glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.34;
-    }
-    .aurora-a {
-      width: 56vw; height: 48vh; top: -12vh; left: -10vw;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.65), transparent 70%);
-    }
-    .aurora-b {
-      width: 50vw; height: 46vh; top: 8vh; right: -12vw;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.34), rgba(56, 189, 248, 0.18), transparent 70%);
-    }
-    .aurora-c {
-      width: 55vw; height: 42vh; bottom: -14vh; left: 20vw;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 72%);
-    }
-
-    #snow-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .garland-wrap {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 42px;
-      z-index: 40;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .garland-svg { width: 100%; height: 42px; display: block; }
-    .garland-wire { fill: none; stroke: rgba(186, 230, 253, 0.25); stroke-width: 1.2; }
-    .bulb { animation: bulbPulse var(--dur, 2.5s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); }
-    @keyframes bulbPulse { 0% { opacity: 0.35; } 100% { opacity: 1; } }
-
-    /* ===== ШАПКА НАВИГАЦИИ ===== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(5, 11, 24, 0.72);
-      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-    }
-    .brand-mark {
-      font-family: "Unbounded", sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0.04em;
-    }
-    .brand-mark span { color: var(--crimson); }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-link {
-      color: var(--ice-bright);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .nav-link:hover {
-      background: rgba(125, 211, 252, 0.12);
-    }
-    .snow-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid rgba(147, 197, 253, 0.28);
-      background: rgba(12, 27, 54, 0.72);
-      color: var(--ice-bright);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-    }
-    .snow-btn:hover { border-color: var(--ice); }
-    .snow-btn.off { opacity: 0.5; }
-
-    .nav-cta {
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px var(--crimson-glow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.56);
-    }
-
-    /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
-    .page {
-      position: relative;
-      z-index: 10;
-    }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ===== HERO СЕКЦИЯ ===== */
-    .hero {
-      padding: 56px 0 42px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 44px;
-      align-items: center;
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ice-bright);
-      background: rgba(14, 34, 68, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      margin-bottom: 18px;
-    }
-    .hero-pill-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson);
-    }
-    .hero h1 {
-      font-family: "Unbounded", sans-serif;
-      font-size: clamp(28px, 4.6vw, 52px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-      text-transform: uppercase;
-    }
-    .hero h1 .accent-red {
-      color: var(--crimson);
-      text-shadow: 0 0 32px rgba(244, 63, 94, 0.42);
-    }
-    .hero h1 .accent-ice {
-      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-bio {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 520px;
-      margin-bottom: 26px;
-    }
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--crimson) 0%, #be123c 100%);
-      box-shadow: 0 12px 30px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 36px rgba(244, 63, 94, 0.56);
-    }
-    .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--ice-bright);
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: 999px;
-      background: rgba(12, 27, 54, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: var(--ice);
-      background: rgba(20, 44, 86, 0.85);
-    }
-
-    .snow-hint {
-      margin-top: 18px;
-      font-size: 12px;
-      color: rgba(186, 230, 253, 0.72);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* ===== СТОПКА ЛУЧШИХ РИЛСОВ В HERO ===== */
-    .deck-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    .deck-stage {
-      position: relative;
-      width: 270px;
-      height: 440px;
-    }
-    .deck-card {
-      position: absolute;
-      inset: 0;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #071329;
-      border: 1.5px solid rgba(125, 211, 252, 0.36);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease;
-      cursor: pointer;
-    }
-    .deck-card.pos-0 {
-      z-index: 3;
-      transform: translateX(0) rotate(0deg) scale(1);
-      opacity: 1;
-      border-color: rgba(244, 63, 94, 0.65);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 34px rgba(56, 189, 248, 0.22);
-    }
-    .deck-card.pos-1 {
-      z-index: 2;
-      transform: translateX(34px) translateY(10px) rotate(6deg) scale(0.92);
-      opacity: 0.65;
-      filter: brightness(0.75);
-    }
-    .deck-card.pos-2 {
-      z-index: 1;
-      transform: translateX(-34px) translateY(12px) rotate(-6deg) scale(0.9);
-      opacity: 0.55;
-      filter: brightness(0.68);
-    }
-    .deck-card.pos-hidden {
-      z-index: 0;
-      transform: scale(0.84);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .deck-card img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .deck-card-label {
-      position: absolute;
-      left: 14px; right: 14px; bottom: 14px;
-      z-index: 3;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
-    }
-    .deck-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .deck-arrow {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(147, 197, 253, 0.3);
-      background: rgba(11, 24, 48, 0.8);
-      color: var(--ice-bright);
-      font-size: 15px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .deck-arrow:hover {
-      border-color: var(--crimson);
-      background: rgba(244, 63, 94, 0.2);
-    }
-    .deck-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-    .deck-dot {
-      width: 7px; height: 7px;
-      border-radius: 999px;
-      background: rgba(147, 197, 253, 0.3);
-      border: none;
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-    .deck-dot.active {
-      width: 22px;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson-glow);
-    }
-
-    /* ===== БЕГУЩАЯ СТРОКА ===== */
-    .marquee {
-      margin: 18px 0 46px;
-      border-top: 1px solid rgba(147, 197, 253, 0.14);
-      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
-      background: rgba(6, 15, 32, 0.62);
-      overflow: hidden;
-      padding: 13px 0;
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      gap: 28px;
-      animation: marqueeScroll 24s linear infinite;
-    }
-    .marquee-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 28px;
-      font-family: "Unbounded", sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ice-bright);
-      white-space: nowrap;
-    }
-    .marquee-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 8px var(--crimson);
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» (РАСКИДАННАЯ СЕТКА НА ПК) ===== */
-    .portfolio-sec {
-      padding: 18px 0 64px;
-    }
-    .sec-head {
-      margin-bottom: 42px;
-    }
-    .sec-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--crimson);
-      margin-bottom: 8px;
-    }
-    .sec-head h2 {
-      font-family: "Unbounded", sans-serif;
-      font-size: clamp(28px, 4.4vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .sec-head p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 560px;
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 34px 28px;
-      align-items: start;
-    }
-
-    .reel-card {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-top-color: rgba(224, 242, 254, 0.34);
-      border-radius: 26px;
-      padding: 14px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-      opacity: 0;
-      transform: translateY(34px) scale(0.96);
-      transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
-        border-color 0.28s ease,
-        box-shadow 0.32s ease;
-    }
-    .reel-card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* «Раскиданный» журнальный эффект на больших экранах */
-    @media (min-width: 960px) {
-      .reel-card.visible:nth-child(3n+1) {
-        transform: rotate(-1.6deg) translateY(0px);
-      }
-      .reel-card.visible:nth-child(3n+2) {
-        transform: rotate(0.9deg) translateY(34px);
-      }
-      .reel-card.visible:nth-child(3n+3) {
-        transform: rotate(1.6deg) translateY(-10px);
-      }
-      .reel-card.visible:hover,
-      .reel-card.visible.is-playing {
-        transform: rotate(0deg) translateY(-6px) scale(1.015);
-        transition-delay: 0ms;
-      }
-    }
-
-    .reel-card:hover {
-      border-color: rgba(125, 211, 252, 0.55);
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), 0 0 28px rgba(56, 189, 248, 0.16);
-    }
-    .reel-card.is-playing {
-      border-color: rgba(244, 63, 94, 0.72);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.56), 0 0 32px rgba(244, 63, 94, 0.24);
-    }
-
-    .reel-media {
-      position: relative;
-      width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #122a54 0%, #050d1e 100%);
-      border: 1px solid rgba(186, 230, 253, 0.14);
-    }
-    .reel-media.is-vertical { aspect-ratio: 9 / 16; }
-    .reel-media.is-wide { aspect-ratio: 16 / 9; }
-
-    .reel-cover {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .reel-poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reel-card:hover .reel-poster {
-      transform: scale(1.045);
-    }
-    .reel-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(4,9,22,0.32) 0%, rgba(4,9,22,0.12) 45%, rgba(4,9,22,0.72) 100%);
-    }
-    .reel-num {
-      position: absolute;
-      top: 12px; left: 12px; z-index: 2;
-      font-family: "Unbounded", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ice-bright);
-      background: rgba(5, 13, 30, 0.72);
-      border: 1px solid rgba(147, 197, 253, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .reel-tag {
-      position: absolute;
-      top: 12px; right: 12px; z-index: 2;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(244, 63, 94, 0.85);
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
-    }
-
-    /* Кастомная красная кнопка Play */
-    .play-btn {
-      position: relative;
-      z-index: 3;
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.22), 0 12px 28px rgba(0, 0, 0, 0.5);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .play-btn svg {
-      width: 26px; height: 26px; fill: currentColor; margin-left: 3px;
-    }
-    .reel-cover:hover .play-btn,
-    .deck-card.pos-0:hover .play-btn {
-      transform: scale(1.1);
-      box-shadow: 0 0 0 12px rgba(244, 63, 94, 0.32), 0 16px 34px rgba(244, 63, 94, 0.5);
-    }
-    .play-hint {
-      position: absolute;
-      bottom: 14px; left: 12px; right: 12px; z-index: 2;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(240, 249, 255, 0.9);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-    }
-
-    .reel-player-slot {
-      position: absolute;
-      inset: 0;
-      display: none;
-      background: #000;
-      z-index: 5;
-    }
-    .reel-card.is-playing .reel-cover { display: none; }
-    .reel-card.is-playing .reel-player-slot { display: block; }
-    .reel-player-slot iframe,
-    .reel-player-slot video {
-      width: 100%; height: 100%; border: 0; display: block; background: #000;
-    }
-
-    .reel-meta {
-      padding: 14px 6px 4px;
-    }
-    .reel-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .reel-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .reel-sub {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .modal-expand-btn {
-      flex-shrink: 0;
-      width: 30px; height: 30px;
-      border-radius: 10px;
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      background: rgba(14, 34, 68, 0.6);
-      color: var(--ice-bright);
-      font-size: 14px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .modal-expand-btn:hover {
-      border-color: var(--crimson);
-      background: rgba(244, 63, 94, 0.2);
-    }
-
-    /* ===== ФИНАЛЬНЫЙ БЛОК И ПОДПИСЬ ===== */
-    .cta-footer {
-      margin: 44px auto 0;
-      padding: 38px 24px;
-      text-align: center;
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(14, 32, 64, 0.84) 0%, rgba(8, 17, 36, 0.9) 100%);
-      border: 1px solid rgba(125, 211, 252, 0.26);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .cta-footer h3 {
-      font-family: "Unbounded", sans-serif;
-      font-size: clamp(20px, 3vw, 30px);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .cta-footer h3 span { color: var(--crimson); }
-    .cta-footer p {
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 22px;
-      font-size: 15px;
-    }
-
-    .made-by {
-      margin: 28px auto 76px;
-      width: fit-content;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(9, 20, 42, 0.82);
-      border: 1px solid rgba(147, 197, 253, 0.26);
-      color: #e0f2fe;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .made-by-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 12px var(--crimson);
-    }
-
-    /* ===== МОДАЛЬНОЕ ОКНО ПРОСМОТРА ===== */
-    .video-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
-      background: rgba(3, 7, 18, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .video-modal.open { display: flex; }
-    .modal-box {
-      position: relative;
-      width: min(410px, 92vw);
-      aspect-ratio: 9 / 16;
-      max-height: 86vh;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #000;
-      border: 1.5px solid rgba(244, 63, 94, 0.55);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
-    }
-    .modal-box iframe,
-    .modal-box video {
-      width: 100%; height: 100%; border: 0; display: block;
-    }
-    .modal-close {
-      position: fixed;
-      top: 18px; right: 18px;
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(12, 24, 48, 0.9);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-      z-index: 160;
-    }
-    .modal-close:hover { background: var(--crimson); border-color: var(--crimson); }
-
-    /* ===== СУГРОБЫ ВНИЗУ ===== */
-    .snowdrifts {
-      position: fixed;
-      bottom: 0; left: 0; width: 100%; height: 78px;
-      z-index: 2; pointer-events: none;
-    }
-    .snowdrifts svg { width: 100%; height: 100%; display: block; }
-
-    /* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ (БЕЗ ТОРМОЗОВ) ===== */
-    @media (max-width: 959px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 34px; }
-      .hero-bio { margin-left: auto; margin-right: auto; }
-      .hero-buttons { justify-content: center; }
-      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    }
-    @media (max-width: 640px) {
-      .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5, 11, 24, 0.94); }
-      .aurora-glow { filter: blur(55px); opacity: 0.25; }
-      .brand-sub, .nav-link, .snow-btn span { display: none; }
-      .hero { padding: 34px 0 28px; }
-      .deck-stage { width: 230px; height: 375px; }
-      .portfolio-grid { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; gap: 24px; }
-      .reel-card { padding: 12px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="preloader" id="preloader">
-    <div class="loader-box">
-      <div class="loader-initials">ИМ<span>.</span></div>
-      <div class="loader-sub">PORTFOLIO</div>
-    </div>
-    <div class="loader-pct" id="loaderPct">0%</div>
-    <div class="loader-caption">Ира Мешич</div>
-  </div>
-
-  <div class="scroll-progress" id="scrollProgress"></div>
-  
-
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-glow aurora-a"></div>
-    <div class="aurora-glow aurora-b"></div>
-    <div class="aurora-glow aurora-c"></div>
-  </div>
-
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
-  <div class="garland-wrap" aria-hidden="true">
-    <svg class="garland-svg" id="garlandSvg" preserveAspectRatio="none"></svg>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark">Ира Мешич<span>.</span></span>
-        <span class="brand-sub">Портфолио</span>
-      </a>
-      <nav class="nav-actions">
-        <a class="nav-link" href="#portfolio">Портфолио</a>
-        <button class="snow-btn" id="snowToggle" type="button" title="Включить или выключить снег">❄️ <span>Снег</span></button>
-        <a class="nav-cta" href="https://t.me/irabeverly" target="_blank" rel="noopener">Написать</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="page">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <div class="hero-pill">
-            <span class="hero-pill-dot"></span>
-            <span>Моё портфолио • Reels &amp; Монтаж</span>
-          </div>
-          <h1>
-            <span class="accent-ice">ВИДЕО, КОТОРЫЕ</span><br>
-            <span class="accent-red">ДОСМАТРИВАЮТ</span><br>
-            <span>ДО КОНЦА.</span>
-          </h1>
-          <p class="hero-bio">Свежий монтаж, динамика и подача под вашу нишу. Нажмите на любой ролик — он откроется сразу со звуком, а снег на фоне можно разгонять мышкой или пальцем.</p>
-          <div class="hero-buttons">
-            <a class="btn-primary" href="https://t.me/irabeverly" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
-              <span>Написать в Telegram</span>
-            </a>
-            <a class="btn-secondary" href="#portfolio">Смотреть портфолио ↓</a>
-          </div>
-          <div class="snow-hint">❄️ Совет: проведите мышкой или пальцем по фону, чтобы раскидать снег</div>
-        </div>
-
-        <div class="deck-wrap">
-          <div class="deck-stage" id="heroDeck"></div>
-          <div class="deck-controls">
-            <button class="deck-arrow" id="deckPrev" type="button" aria-label="Предыдущий">←</button>
-            <div class="deck-dots" id="deckDots"></div>
-            <button class="deck-arrow" id="deckNext" type="button" aria-label="Следующий">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
-        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
-      </div>
-    </div>
-
-    <section class="portfolio-sec" id="portfolio">
-      <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">● Избранные ролики (7)</div>
-          <h2>Моё портфолио</h2>
-          <p>Нажмите на любой ролик — видео включится прямо здесь со звуком. Кнопка ⤢ открывает просмотр крупнее.</p>
-        </div>
-
-        <div class="portfolio-grid">
-          <article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp/preview" data-direct="false" data-title="Динамичный монтаж">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Динамичный монтаж">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&amp;sz=w1000" alt="Динамичный монтаж" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">01</span>
-      <span class="reel-tag">Топ-стиль</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Динамичный монтаж</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Стиль и ритм, удерживающий внимание с первой секунды</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 90ms"
-         data-embed="https://drive.google.com/file/d/1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT/preview" data-direct="false" data-title="Рилс 02">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 02">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&amp;sz=w1000" alt="Рилс 02" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">02</span>
-      <span class="reel-tag">Reels</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рилс 02</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Визуальная подача и акценты</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 180ms"
-         data-embed="https://drive.google.com/file/d/1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ/preview" data-direct="false" data-title="Рилс 03">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 03">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&amp;sz=w1000" alt="Рилс 03" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">03</span>
-      <span class="reel-tag">Reels</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рилс 03</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Чистый монтаж и работа с кадром</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1nq9k97OPf8LjA524OhV2KUL7wO063iDx/preview" data-direct="false" data-title="Рататуй">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рататуй">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&amp;sz=w1000" alt="Рататуй" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">04</span>
-      <span class="reel-tag">Креатив</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рататуй</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Креативная подача и сторителлинг</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 90ms"
-         data-embed="https://drive.google.com/file/d/14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d/preview" data-direct="false" data-title="Рилс 05">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 05">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&amp;sz=w1000" alt="Рилс 05" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">05</span>
-      <span class="reel-tag">Reels</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рилс 05</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Атмосферный монтаж под тренд</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 180ms"
-         data-embed="https://drive.google.com/file/d/19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS/preview" data-direct="false" data-title="Рилс 06">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 06">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&amp;sz=w1000" alt="Рилс 06" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">06</span>
-      <span class="reel-tag">Портфолио</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рилс 06</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Подборка кадров и переходов</p>
-  </div>
-</article>
-<article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL/preview" data-direct="false" data-title="Рилс 07">
-  <div class="reel-media is-vertical">
-    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 07">
-      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&amp;sz=w1000" alt="Рилс 07" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-      <div class="reel-vignette"></div>
-      <span class="reel-num">07</span>
-      <span class="reel-tag">Портфолио</span>
-      <div class="play-btn" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-      </div>
-      <span class="play-hint">Нажмите, чтобы смотреть</span>
-    </div>
-    <div class="reel-player-slot"></div>
-  </div>
-  <div class="reel-meta">
-    <div class="reel-meta-top">
-      <h3 class="reel-title">Рилс 07</h3>
-      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
-    </div>
-    <p class="reel-sub">Финальная работа из подборки</p>
-  </div>
-</article>
-
-        </div>
-
-        <div class="cta-footer reveal">
-          <h3>Хотите такой же <span>монтаж</span>?</h3>
-          <p>Напишите в Telegram — обсудим идею, формат и сделаем ролики, которые цепляют взгляд.</p>
-          <a class="btn-primary" href="https://t.me/irabeverly" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
-            <span>Написать в Telegram</span>
-          </a>
-        </div>
-
-        <div class="made-by">
-          <span class="made-by-dot"></span>
-          <span>By Ира Мешич</span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="video-modal" id="videoModal" aria-hidden="true">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
-    <div class="modal-box" id="modalBox"></div>
-  </div>
-
-  <div class="snowdrifts" aria-hidden="true">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="driftBack" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.14"/>
-          <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.01"/>
-        </linearGradient>
-        <linearGradient id="driftFront" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
-        </linearGradient>
-      </defs>
-      <path d="M0,78 C240,28 460,104 760,62 C1040,22 1260,88 1440,54 L1440,120 L0,120 Z" fill="url(#driftBack)"/>
-      <path d="M0,96 C290,56 580,118 920,76 C1160,46 1320,96 1440,80 L1440,120 L0,120 Z" fill="url(#driftFront)"/>
-    </svg>
-  </div>
-
-  <script>
-    const REELS_DATA = [{"num":"01","title":"Динамичный монтаж","tag":"Топ-стиль","embed":"https://drive.google.com/file/d/1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp/preview","poster":"https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&sz=w1000","direct":false},{"num":"02","title":"Рилс 02","tag":"Reels","embed":"https://drive.google.com/file/d/1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT/preview","poster":"https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&sz=w1000","direct":false},{"num":"03","title":"Рилс 03","tag":"Reels","embed":"https://drive.google.com/file/d/1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ/preview","poster":"https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&sz=w1000","direct":false},{"num":"04","title":"Рататуй","tag":"Креатив","embed":"https://drive.google.com/file/d/1nq9k97OPf8LjA524OhV2KUL7wO063iDx/preview","poster":"https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&sz=w1000","direct":false},{"num":"05","title":"Рилс 05","tag":"Reels","embed":"https://drive.google.com/file/d/14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d/preview","poster":"https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&sz=w1000","direct":false},{"num":"06","title":"Рилс 06","tag":"Портфолио","embed":"https://drive.google.com/file/d/19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS/preview","poster":"https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&sz=w1000","direct":false},{"num":"07","title":"Рилс 07","tag":"Портфолио","embed":"https://drive.google.com/file/d/1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL/preview","poster":"https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&sz=w1000","direct":false}];
-
-    // 1. Быстрый прелоадер (0 -> 100%)
-    (function runPreloader() {
-      const pre = document.getElementById('preloader');
-      const pctEl = document.getElementById('loaderPct');
-      let p = 0;
-      const timer = setInterval(() => {
-        p += Math.floor(14 + Math.random() * 20);
-        if (p >= 100) {
-          p = 100;
-          pctEl.textContent = '100%';
-          clearInterval(timer);
-          setTimeout(() => pre.classList.add('done'), 180);
-        } else {
-          pctEl.textContent = p + '%';
-        }
-      }, 55);
-    })();
-
-    // 2. Полоска прогресса прокрутки
-    const progressEl = document.getElementById('scrollProgress');
-    function updateProgress() {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
-    }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-
-    // 3. Плавное появление элементов при прокрутке
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // 4. Воспроизведение по клику (один активный плеер, чтобы не тормозил телефон)
-    function createPlayerNode(embed, direct) {
-      if (direct) {
-        const v = document.createElement('video');
-        v.src = embed;
-        v.controls = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        return v;
-      }
-      const ifr = document.createElement('iframe');
-      ifr.src = embed;
-      ifr.allow = 'autoplay; fullscreen; picture-in-picture';
-      ifr.allowFullscreen = true;
-      return ifr;
-    }
-
-    let activeCard = null;
-    function stopInlineVideo() {
-      if (!activeCard) return;
-      activeCard.classList.remove('is-playing');
-      const slot = activeCard.querySelector('.reel-player-slot');
-      if (slot) slot.innerHTML = '';
-      activeCard = null;
-    }
-
-    function playInlineCard(card) {
-      if (activeCard === card) return;
-      stopInlineVideo();
-      const embed = card.dataset.embed;
-      const direct = card.dataset.direct === 'true';
-      const slot = card.querySelector('.reel-player-slot');
-      if (!embed || !slot) return;
-      slot.innerHTML = '';
-      slot.appendChild(createPlayerNode(embed, direct));
-      card.classList.add('is-playing');
-      activeCard = card;
-    }
-
-    // Модальный просмотр (для Hero-стопки и кнопки ⤢)
-    const modal = document.getElementById('videoModal');
-    const modalBox = document.getElementById('modalBox');
-    function openVideoModal(embed, direct) {
-      stopInlineVideo();
-      modalBox.innerHTML = '';
-      modalBox.appendChild(createPlayerNode(embed, direct));
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-    }
-    function closeVideoModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      modalBox.innerHTML = '';
-    }
-    document.getElementById('modalClose').addEventListener('click', closeVideoModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideoModal(); });
-
-    document.querySelectorAll('.reel-card').forEach(card => {
-      const cover = card.querySelector('.reel-cover');
-      const expandBtn = card.querySelector('.modal-expand-btn');
-      if (cover) {
-        cover.addEventListener('click', () => playInlineCard(card));
-        cover.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playInlineCard(card); }
-        });
-      }
-      if (expandBtn) {
-        expandBtn.addEventListener('click', () => {
-          openVideoModal(card.dataset.embed, card.dataset.direct === 'true');
-        });
-      }
-    });
-
-    // 5. Интерактивная стопка лучших рилсов в Hero
-    (function initHeroDeck() {
-      const stage = document.getElementById('heroDeck');
-      const dotsWrap = document.getElementById('deckDots');
-      const items = REELS_DATA.slice(0, 4);
-      if (!items.length) return;
-
-      let idx = 0;
-      const cards = [];
-      const dots = [];
-
-      items.forEach((item, i) => {
-        const el = document.createElement('div');
-        el.className = 'deck-card';
-        el.innerHTML =
-          (item.poster ? `<img src="${item.poster}" alt="${item.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : '') +
-          `<div class="reel-vignette"></div>` +
-          `<span class="reel-num">${item.num}</span>` +
-          (item.tag ? `<span class="reel-tag">${item.tag}</span>` : '') +
-          `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;">` +
-          `  <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>` +
-          `</div>` +
-          `<div class="deck-card-label">${item.title}</div>`;
-        el.addEventListener('click', () => {
-          if (i === idx) openVideoModal(item.embed, item.direct);
-          else { idx = i; render(); }
-        });
-        stage.appendChild(el);
-        cards.push(el);
-
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'deck-dot';
-        d.addEventListener('click', () => { idx = i; render(); });
-        dotsWrap.appendChild(d);
-        dots.push(d);
-      });
-
-      function render() {
-        const n = items.length;
-        cards.forEach((c, i) => {
-          c.classList.remove('pos-0', 'pos-1', 'pos-2', 'pos-hidden');
-          const diff = (i - idx + n) % n;
-          if (diff === 0) c.classList.add('pos-0');
-          else if (diff === 1) c.classList.add('pos-1');
-          else if (diff === n - 1) c.classList.add('pos-2');
-          else c.classList.add('pos-hidden');
-        });
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-      document.getElementById('deckPrev').addEventListener('click', () => {
-        idx = (idx - 1 + items.length) % items.length; render();
-      });
-      document.getElementById('deckNext').addEventListener('click', () => {
-        idx = (idx + 1) % items.length; render();
-      });
-      render();
-    })();
-
-    // 6. Верхняя зимняя гирлянда (лёд + красный акцент)
-    function buildGarland() {
-      const svg = document.getElementById('garlandSvg');
-      const w = Math.max(window.innerWidth, 320);
-      svg.setAttribute('viewBox', `0 0 ${w} 42`);
-      const colors = ['#7dd3fc', '#f43f5e', '#e0f2fe', '#38bdf8', '#fb7185'];
-      const span = w < 520 ? 120 : 165;
-      const arcs = Math.ceil(w / span);
-      let d = 'M 0 2', bulbs = '', bi = 0;
-      for (let i = 0; i < arcs; i++) {
-        const x1 = i * span, x2 = Math.min(w, (i + 1) * span), mx = (x1 + x2) / 2, sag = 20;
-        d += ` Q ${mx} ${sag} ${x2} 2`;
-        for (let b = 1; b <= 3; b++) {
-          const t = b / 4, omt = 1 - t;
-          const bx = omt * omt * x1 + 2 * omt * t * mx + t * t * x2;
-          const by = omt * omt * 2 + 2 * omt * t * sag + t * t * 2 + 3;
-          const col = colors[bi % colors.length];
-          const dur = (1.8 + (bi % 4) * 0.5).toFixed(2);
-          const del = ((bi * 0.41) % 2.2).toFixed(2);
-          bi++;
-          bulbs += `<g class="bulb" style="--dur:${dur}s;--del:${del}s">
-            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="${col}" opacity="0.22"/>
-            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.3" fill="${col}"/>
-          </g>`;
-        }
-      }
-      svg.innerHTML = `<path class="garland-wire" d="${d}"/>${bulbs}`;
-    }
-    buildGarland();
-    window.addEventListener('resize', buildGarland);
-
-    // 7. БЫСТРЫЙ ИНТЕРАКТИВНЫЙ СНЕГ (можно разгонять мышкой / пальцем + салют по клику)
-    (function initInteractiveSnow() {
-      const canvas = document.getElementById('snow-canvas');
-      const ctx = canvas.getContext('2d');
-      const toggleBtn = document.getElementById('snowToggle');
-      let enabled = true, w = 0, h = 0, dpr = 1;
-      let flakes = [], bursts = [];
-      let lastTime = performance.now(), elapsed = 0;
-
-      // Координаты и скорость указателя для разгона снега
-      const ptr = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, lastMove: 0 };
-
-      // Заранее рисуем 2 спрайта снежинок (в 10 раз быстрее radialGradient на телефоне)
-      function makeDotSprite() {
-        const c = document.createElement('canvas');
-        c.width = 32; c.height = 32;
-        const g = c.getContext('2d');
-        const gr = g.createRadialGradient(16, 16, 0, 16, 16, 15);
-        gr.addColorStop(0, 'rgba(255,255,255,1)');
-        gr.addColorStop(0.45, 'rgba(186,230,253,0.65)');
-        gr.addColorStop(1, 'rgba(186,230,253,0)');
-        g.fillStyle = gr;
-        g.fillRect(0, 0, 32, 32);
-        return c;
-      }
-      function makeCrystalSprite() {
-        const c = document.createElement('canvas');
-        c.width = 36; c.height = 36;
-        const g = c.getContext('2d');
-        g.translate(18, 18);
-        g.strokeStyle = 'rgba(224,242,254,0.95)';
-        g.lineWidth = 1.6; g.lineCap = 'round';
-        g.beginPath();
-        const r = 13;
-        for (let i = 0; i < 3; i++) {
-          const a = (i * Math.PI) / 3, cs = Math.cos(a), sn = Math.sin(a);
-          g.moveTo(-cs * r, -sn * r); g.lineTo(cs * r, sn * r);
-          const bd = r * 0.56, bl = r * 0.34;
-          for (const dir of [-1, 1]) {
-            const bx = dir * cs * bd, by = dir * sn * bd;
-            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a + 0.55) * bl, by + dir * Math.sin(a + 0.55) * bl);
-            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a - 0.55) * bl, by + dir * Math.sin(a - 0.55) * bl);
-          }
-        }
-        g.stroke();
-        return c;
-      }
-      const dotSprite = makeDotSprite();
-      const crystalSprite = makeCrystalSprite();
-
-      function makeFlake(randomY, layer) {
-        const baseVy = layer === 0 ? (18 + Math.random() * 14)
-                : layer === 1 ? (32 + Math.random() * 20) : (48 + Math.random() * 22);
-        return {
-          layer,
-          crystal: layer === 2 && Math.random() < 0.38,
-          x: Math.random() * (w || window.innerWidth),
-          y: randomY ? Math.random() * (h || window.innerHeight) : -14 - Math.random() * 40,
-          vx: 0,
-          vy: baseVy,
-          baseVy,
-          size: layer === 0 ? (5 + Math.random() * 4) : layer === 1 ? (8 + Math.random() * 5) : (12 + Math.random() * 7),
-          swayAmp: 8 + layer * 7 + Math.random() * 8,
-          swaySpd: 0.7 + Math.random() * 0.9,
-          phase: Math.random() * Math.PI * 2,
-          angle: Math.random() * Math.PI * 2,
-          rotSpd: (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.8),
-          alpha: layer === 0 ? (0.30 + Math.random() * 0.2) : layer === 1 ? (0.50 + Math.random() * 0.25) : (0.72 + Math.random() * 0.26)
-        };
-      }
-
-      function spawnBurst(bx, by) {
-        if (!enabled) return;
-        for (let i = 0; i < 16; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 70 + Math.random() * 180;
-          bursts.push({
-            x: bx, y: by,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 30,
-            size: 6 + Math.random() * 9,
-            life: 1,
-            red: Math.random() < 0.22
-          });
-        }
-      }
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-        w = window.innerWidth; h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const targetCount = w < 640 ? 54 : 115;
-        while (flakes.length < targetCount) flakes.push(makeFlake(true, flakes.length % 3));
-        if (flakes.length > targetCount) flakes.length = targetCount;
-      }
-
-      function updatePointer(x, y) {
-        const now = performance.now();
-        if (ptr.active) {
-          ptr.vx = Math.max(-45, Math.min(45, (x - ptr.x) * 0.8));
-          ptr.vy = Math.max(-45, Math.min(45, (y - ptr.y) * 0.8));
-        }
-        ptr.x = x; ptr.y = y; ptr.active = true; ptr.lastMove = now;
-      }
-
-      window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-      window.addEventListener('pointerdown', (e) => {
-        updatePointer(e.clientX, e.clientY);
-        if (!e.target.closest('a, button, .reel-card, .deck-card, .video-modal')) {
-          spawnBurst(e.clientX, e.clientY);
-        }
-      }, { passive: true });
-
-      function frame(now) {
-        requestAnimationFrame(frame);
-        if (!enabled || document.hidden) { lastTime = now; return; }
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-        lastTime = now; elapsed += dt;
-
-        if (now - ptr.lastMove > 140) { ptr.vx *= 0.85; ptr.vy *= 0.85; }
-        const wind = Math.sin(elapsed * 0.4) * 14 + Math.sin(elapsed * 0.9) * 5;
-        const radius = w < 640 ? 105 : 145;
-        const rSq = radius * radius;
-
-        ctx.clearRect(0, 0, w, h);
-
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          f.phase += f.swaySpd * dt;
-          f.angle += f.rotSpd * dt;
-
-          // Физика раскидывания снега вокруг курсора / пальца
-          if (ptr.active) {
-            const dx = f.x - ptr.x;
-            const dy = f.y - ptr.y;
-            const dSq = dx * dx + dy * dy;
-            if (dSq < rSq && dSq > 1) {
-              const dist = Math.sqrt(dSq);
-              const force = (1 - dist / radius);
-              const push = force * force * 620 * dt;
-              f.vx += (dx / dist) * push + ptr.vx * force * 14 * dt;
-              f.vy += (dy / dist) * push + ptr.vy * force * 14 * dt;
-              f.rotSpd += (dx > 0 ? 1 : -1) * force * 0.25;
+package org.example;
+
+import com.sun.net.httpserver.HttpServer;
+
+import java.awt.Desktop;
+import java.io.*;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class Main {
+
+    // ================= НАСТРОЙКИ САЙТА =================
+    private static final String OWNER_NAME = "Ира Мешич";
+    private static final String OWNER_INITIALS = "ИМ";
+    private static final String HERO_BADGE = "Моё портфолио • Reels & Монтаж";
+    private static final String HERO_TITLE_WHITE = "ВИДЕО, КОТОРЫЕ";
+    private static final String HERO_TITLE_ACCENT = "ДОСМАТРИВАЮТ";
+    private static final String HERO_TITLE_END = "ДО КОНЦА.";
+    private static final String OWNER_BIO = "Свежий монтаж, динамика и подача под вашу нишу. Нажмите на любой ролик — он откроется сразу со звуком, а снег на фоне можно разгонять мышкой или пальцем.";
+    private static final String TELEGRAM_USERNAME = "irabeverly"; // без @
+    private static final String CTA_BUTTON_TEXT = "Написать в Telegram";
+    private static final String SIGNATURE_TEXT = "By Ира Мешич";
+    private static final int LOCAL_PORT = 8080;
+
+    // АВАТАРКА НА ФОН (20% непрозрачности):
+    // Вариант 1: просто положи файл "avatar.jpg" (или "avatar.png") в корневую папку проекта CasesSite — подхватится сам!
+    // Вариант 2: вставь сюда ссылку на картинку (можно обычную ссылку с Google Диска с доступом по ссылке)
+    private static final String AVATAR_IMAGE = "";
+
+    // ПОРЯДОК РОЛИКОВ (уже переставлены по пожеланиям подруги; старый 1-й кейс удалён)
+    // Формат: new ReelItem("Название", "Короткая подпись (можно пустую)", "Метка/тег", "Ссылка Google Диск / YouTube / .mp4", true = 9:16)
+    private static final List<ReelItem> PORTFOLIO_REELS = List.of(
+            // 1 место -> бывший кейс 8
+            new ReelItem("Динамичный монтаж", "Стиль и ритм, удерживающий внимание с первой секунды", "Топ-стиль",
+                    "https://drive.google.com/file/d/1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp/view?usp=drive_link", true),
+            // 2 место -> бывший кейс 3
+            new ReelItem("Рилс 02", "Визуальная подача и акценты", "Reels",
+                    "https://drive.google.com/file/d/1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT/view?usp=drive_link", true),
+            // 3 место -> бывший кейс 2
+            new ReelItem("Рилс 03", "Чистый монтаж и работа с кадром", "Reels",
+                    "https://drive.google.com/file/d/1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ/view?usp=drive_link", true),
+            // 4 место -> бывший кейс 6 (Рататуй)
+            new ReelItem("Рататуй", "Креативная подача и сторителлинг", "Креатив",
+                    "https://drive.google.com/file/d/1nq9k97OPf8LjA524OhV2KUL7wO063iDx/view?usp=drive_link", true),
+            // 5 место -> бывший кейс 7
+            new ReelItem("Рилс 05", "Атмосферный монтаж под тренд", "Reels",
+                    "https://drive.google.com/file/d/14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d/view?usp=drive_link", true),
+            // 6 место -> бывший кейс 4 (если не нужен — удали эту строку)
+            new ReelItem("Рилс 06", "Подборка кадров и переходов", "Портфолио",
+                    "https://drive.google.com/file/d/19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS/view?usp=drive_link", true),
+            // 7 место -> бывший кейс 5 (если не нужен — удали эту строку)
+            new ReelItem("Рилс 07", "Финальная работа из подборки", "Портфолио",
+                    "https://drive.google.com/file/d/1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL/view?usp=drive_link", true)
+    );
+    // ===================================================
+
+    private static final Path SITE_OUT_DIR = Paths.get("site");
+
+    private static final Pattern GDRIVE_D_PAT = Pattern.compile("drive\\.google\\.com/file/d/([a-zA-Z0-9_-]{10,})");
+    private static final Pattern GDRIVE_ID_PAT = Pattern.compile("drive\\.google\\.com/[^\\s\"']*[?&]id=([a-zA-Z0-9_-]{10,})");
+    private static final Pattern YOUTUBE_PAT = Pattern.compile("(?:youtu\\.be/|youtube\\.com/(?:watch\\?v=|embed/|shorts/))([a-zA-Z0-9_-]{11})");
+    private static final Pattern IFRAME_SRC_PAT = Pattern.compile("src\\s*=\\s*[\"']([^\"']+)[\"']", Pattern.CASE_INSENSITIVE);
+
+    private record ReelItem(String title, String subtitle, String tag, String sourceUrl, boolean vertical) {}
+
+    public static void main(String[] args) throws Exception {
+        Files.createDirectories(SITE_OUT_DIR);
+
+        String avatarSrc = resolveAvatarDataOrUrl();
+        String html = buildHtml(PORTFOLIO_REELS, avatarSrc);
+        Path indexPath = SITE_OUT_DIR.resolve("index.html");
+        Files.writeString(indexPath, html, StandardCharsets.UTF_8);
+
+        System.out.println("====================================================");
+        System.out.println("Обновлённое зимнее портфолио собрано! Роликов: " + PORTFOLIO_REELS.size());
+        System.out.println("Аватарка на фон: " + (avatarSrc.isEmpty() ? "не задана (положи avatar.jpg в корень проекта)" : "подключена!"));
+        System.out.println("Файл для загрузки на Netlify: " + indexPath.toAbsolutePath());
+        System.out.println("Локальный просмотр: http://localhost:" + LOCAL_PORT);
+        System.out.println("====================================================");
+
+        startLocalServer();
+        openBrowser("http://localhost:" + LOCAL_PORT);
+    }
+
+    private static String resolveAvatarDataOrUrl() {
+        for (String name : List.of("avatar.jpg", "avatar.jpeg", "avatar.png", "avatar.webp")) {
+            Path p = Paths.get(name);
+            if (Files.isRegularFile(p)) {
+                try {
+                    byte[] bytes = Files.readAllBytes(p);
+                    String mime = name.endsWith(".png") ? "image/png"
+                            : name.endsWith(".webp") ? "image/webp" : "image/jpeg";
+                    return "data:" + mime + ";base64," + Base64.getEncoder().encodeToString(bytes);
+                } catch (IOException ignored) {}
             }
-          }
-
-          // Плавный возврат к естественному падению
-          f.vx *= Math.pow(0.22, dt);
-          f.vy += (f.baseVy - f.vy) * Math.min(1, dt * 2.4);
-          f.rotSpd *= Math.pow(0.75, dt);
-
-          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp + wind * (0.4 + f.layer * 0.35)) * dt;
-          f.y += f.vy * dt;
-
-          if (f.y > h + 20) { flakes[i] = makeFlake(false, f.layer); continue; }
-          if (f.y < -60) f.y = -14;
-          if (f.x < -20) f.x = w + 16; else if (f.x > w + 20) f.x = -16;
-
-          ctx.globalAlpha = f.alpha;
-          if (f.crystal) {
-            ctx.save();
-            ctx.translate(f.x, f.y);
-            ctx.rotate(f.angle);
-            ctx.drawImage(crystalSprite, -f.size * 0.6, -f.size * 0.6, f.size * 1.2, f.size * 1.2);
-            ctx.restore();
-          } else {
-            ctx.drawImage(dotSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
-          }
         }
-
-        // Снежные искры по клику
-        for (let i = bursts.length - 1; i >= 0; i--) {
-          const b = bursts[i];
-          b.life -= dt * 1.45;
-          if (b.life <= 0) { bursts.splice(i, 1); continue; }
-          b.vx *= Math.pow(0.25, dt);
-          b.vy += 120 * dt;
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          ctx.globalAlpha = b.life;
-          if (b.red) {
-            ctx.fillStyle = '#fb7185';
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.size * 0.25, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.drawImage(dotSprite, b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
-          }
+        if (AVATAR_IMAGE != null && !AVATAR_IMAGE.isBlank()) {
+            String raw = AVATAR_IMAGE.trim();
+            String gdId = extractGDriveId(raw);
+            if (gdId != null) {
+                return "https://drive.google.com/thumbnail?id=" + gdId + "&sz=w1600";
+            }
+            return raw;
         }
-        ctx.globalAlpha = 1;
-      }
+        return "";
+    }
 
-      toggleBtn.addEventListener('click', () => {
-        enabled = !enabled;
-        toggleBtn.classList.toggle('off', !enabled);
-        if (!enabled) ctx.clearRect(0, 0, w, h);
-        else lastTime = performance.now();
-      });
+    private static String extractGDriveId(String raw) {
+        if (raw == null) return null;
+        Matcher m1 = GDRIVE_D_PAT.matcher(raw);
+        if (m1.find()) return m1.group(1);
+        Matcher m2 = GDRIVE_ID_PAT.matcher(raw);
+        if (m2.find()) return m2.group(1);
+        return null;
+    }
 
-      window.addEventListener('resize', resize);
-      resize();
-      requestAnimationFrame(frame);
-    })();
-  </script>
-</body>
-</html>
+    private static String extractYoutubeId(String raw) {
+        if (raw == null) return null;
+        Matcher m = YOUTUBE_PAT.matcher(raw);
+        return m.find() ? m.group(1) : null;
+    }
+
+    private static String toEmbedUrl(String raw) {
+        if (raw == null || raw.isBlank()) return "";
+        String s = raw.trim();
+        if (s.toLowerCase(Locale.ROOT).contains("<iframe")) {
+            Matcher m = IFRAME_SRC_PAT.matcher(s);
+            if (m.find()) s = m.group(1).trim();
+        }
+        String gdId = extractGDriveId(s);
+        if (gdId != null) return "https://drive.google.com/file/d/" + gdId + "/preview";
+        String ytId = extractYoutubeId(s);
+        if (ytId != null) return "https://www.youtube.com/embed/" + ytId + "?rel=0&autoplay=1";
+        return s;
+    }
+
+    private static String toPosterUrl(String raw) {
+        String gdId = extractGDriveId(raw);
+        if (gdId != null) return "https://drive.google.com/thumbnail?id=" + gdId + "&sz=w1000";
+        String ytId = extractYoutubeId(raw);
+        if (ytId != null) return "https://img.youtube.com/vi/" + ytId + "/hqdefault.jpg";
+        return "";
+    }
+
+    private static boolean isDirectVideoFile(String url) {
+        String low = url.toLowerCase(Locale.ROOT);
+        int q = low.indexOf('?');
+        if (q >= 0) low = low.substring(0, q);
+        return low.endsWith(".mp4") || low.endsWith(".webm") || low.endsWith(".mov") || low.endsWith(".m4v");
+    }
+
+    private static String buildHtml(List<ReelItem> reels, String avatarSrc) {
+        StringBuilder gridHtml = new StringBuilder();
+        StringBuilder deckJson = new StringBuilder("[");
+
+        for (int i = 0; i < reels.size(); i++) {
+            ReelItem r = reels.get(i);
+            String numStr = String.format("%02d", i + 1);
+            String embedUrl = toEmbedUrl(r.sourceUrl());
+            String posterUrl = toPosterUrl(r.sourceUrl());
+            boolean direct = isDirectVideoFile(embedUrl);
+
+            if (i > 0) deckJson.append(",");
+            deckJson.append("{")
+                    .append("\"num\":").append(jsonQuote(numStr)).append(",")
+                    .append("\"title\":").append(jsonQuote(r.title())).append(",")
+                    .append("\"tag\":").append(jsonQuote(r.tag())).append(",")
+                    .append("\"embed\":").append(jsonQuote(embedUrl)).append(",")
+                    .append("\"poster\":").append(jsonQuote(posterUrl)).append(",")
+                    .append("\"direct\":").append(direct)
+                    .append("}");
+
+            String posterImg = posterUrl.isEmpty() ? ""
+                    : "<img class=\"reel-poster\" src=\"" + escapeHtml(posterUrl)
+                    + "\" alt=\"" + escapeHtml(r.title())
+                    + "\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.style.display='none'\">";
+
+            String subHtml = (r.subtitle() == null || r.subtitle().isBlank()) ? ""
+                    : "<p class=\"reel-sub\">" + escapeHtml(r.subtitle()) + "</p>";
+
+            String tagHtml = (r.tag() == null || r.tag().isBlank()) ? ""
+                    : "<span class=\"reel-tag\">" + escapeHtml(r.tag()) + "</span>";
+
+            gridHtml.append("""
+                    <article class="reel-card reveal" style="--delay: {{DELAY}}ms"
+                             data-embed="{{EMBED}}" data-direct="{{DIRECT}}" data-title="{{TITLE}}">
+                      <div class="reel-media {{RATIO}}">
+                        <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть {{TITLE}}">
+                          {{POSTER}}
+                          <div class="reel-vignette"></div>
+                          <span class="reel-num">{{NUM}}</span>
+                          {{TAG}}
+                          <div class="play-btn" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                          </div>
+                          <span class="play-hint">Нажмите, чтобы смотреть</span>
+                        </div>
+                        <div class="reel-player-slot"></div>
+                      </div>
+                      <div class="reel-meta">
+                        <div class="reel-meta-top">
+                          <h3 class="reel-title">{{TITLE}}</h3>
+                          <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+                        </div>
+                        {{SUB}}
+                      </div>
+                    </article>
+                    """
+                    .replace("{{DELAY}}", String.valueOf((i % 3) * 90))
+                    .replace("{{EMBED}}", escapeHtml(embedUrl))
+                    .replace("{{DIRECT}}", String.valueOf(direct))
+                    .replace("{{TITLE}}", escapeHtml(r.title()))
+                    .replace("{{RATIO}}", r.vertical() ? "is-vertical" : "is-wide")
+                    .replace("{{POSTER}}", posterImg)
+                    .replace("{{NUM}}", numStr)
+                    .replace("{{TAG}}", tagHtml)
+                    .replace("{{SUB}}", subHtml));
+        }
+        deckJson.append("]");
+
+        String tgLink = "https://t.me/" + TELEGRAM_USERNAME.replace("@", "").trim();
+        String avatarLayer = avatarSrc.isEmpty() ? ""
+                : "<div class=\"avatar-backdrop\" style=\"background-image:url('" + escapeHtml(avatarSrc) + "')\" aria-hidden=\"true\"></div>";
+
+        String template = """
+                <!DOCTYPE html>
+                <html lang="ru">
+                <head>
+                  <meta charset="UTF-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                  <title>{{OWNER_NAME}} — Портфолио</title>
+                  <link rel="preconnect" href="https://fonts.googleapis.com">
+                  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+                  <style>
+                    :root {
+                      --bg-0: #040916;
+                      --bg-1: #071329;
+                      --bg-2: #0c1d3d;
+                      --card-bg: rgba(11, 24, 48, 0.78);
+                      --card-border: rgba(147, 197, 253, 0.2);
+                      --ice: #7dd3fc;
+                      --ice-bright: #e0f2fe;
+                      --blue-glow: #38bdf8;
+                      --crimson: #f43f5e;
+                      --crimson-dark: #e11d48;
+                      --crimson-glow: rgba(244, 63, 94, 0.42);
+                      --text: #f8fafc;
+                      --muted: #9eb5d4;
+                    }
+
+                    * { box-sizing: border-box; margin: 0; padding: 0; }
+                    html {
+                      scroll-behavior: smooth;
+                      background: var(--bg-0);
+                      overflow-x: hidden;
+                    }
+                    body {
+                      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                      background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
+                      color: var(--text);
+                      min-height: 100vh;
+                      line-height: 1.5;
+                      overflow-x: hidden;
+                      -webkit-font-smoothing: antialiased;
+                      touch-action: pan-y;
+                    }
+
+                    /* ===== ЭКРАН ЗАГРУЗКИ (ПРЕЛОАДЕР) ===== */
+                    .preloader {
+                      position: fixed;
+                      inset: 0;
+                      z-index: 200;
+                      background: radial-gradient(circle at 50% 42%, #0c1f42 0%, #040916 70%);
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 16px;
+                      transition: opacity 0.55s ease, visibility 0.55s ease;
+                    }
+                    .preloader.done {
+                      opacity: 0;
+                      visibility: hidden;
+                      pointer-events: none;
+                    }
+                    .loader-box {
+                      position: relative;
+                      width: 112px;
+                      height: 152px;
+                      border-radius: 22px;
+                      border: 1.5px solid rgba(125, 211, 252, 0.3);
+                      background: rgba(10, 22, 46, 0.85);
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      justify-content: center;
+                      box-shadow: 0 0 42px rgba(56, 189, 248, 0.22), inset 0 0 24px rgba(244, 63, 94, 0.08);
+                      overflow: hidden;
+                    }
+                    .loader-box::before {
+                      content: "";
+                      position: absolute;
+                      top: 0; left: 0; right: 0; height: 3px;
+                      background: linear-gradient(90deg, var(--blue-glow), var(--crimson));
+                    }
+                    .loader-initials {
+                      font-family: "Unbounded", sans-serif;
+                      font-size: 30px;
+                      font-weight: 800;
+                      letter-spacing: -0.04em;
+                      color: #fff;
+                    }
+                    .loader-initials span {
+                      color: var(--crimson);
+                    }
+                    .loader-sub {
+                      font-size: 9px;
+                      letter-spacing: 0.22em;
+                      text-transform: uppercase;
+                      color: var(--ice);
+                      margin-top: 4px;
+                    }
+                    .loader-pct {
+                      font-family: "Unbounded", sans-serif;
+                      font-size: 20px;
+                      font-weight: 700;
+                      color: #fff;
+                    }
+                    .loader-caption {
+                      font-size: 11px;
+                      letter-spacing: 0.2em;
+                      text-transform: uppercase;
+                      color: var(--muted);
+                    }
+
+                    /* ===== ПОЛОСКА ПРОГРЕССА СКРОЛЛА ===== */
+                    .scroll-progress {
+                      position: fixed;
+                      top: 0; left: 0; height: 3px; width: 0%;
+                      z-index: 90;
+                      background: linear-gradient(90deg, var(--blue-glow), var(--ice), var(--crimson));
+                      box-shadow: 0 0 12px var(--crimson-glow);
+                    }
+
+                    /* ===== ФОН: АВАТАРКА (20%), СЕВЕРНОЕ СИЯНИЕ, СНЕГ, ГИРЛЯНДА ===== */
+                    .avatar-backdrop {
+                      position: fixed;
+                      inset: 0;
+                      z-index: 0;
+                      background-size: cover;
+                      background-position: center 20%;
+                      background-repeat: no-repeat;
+                      opacity: 0.20;
+                      filter: saturate(0.85) contrast(1.06);
+                      pointer-events: none;
+                      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
+                      mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
+                    }
+
+                    .aurora-bg {
+                      position: fixed;
+                      inset: 0;
+                      z-index: 1;
+                      pointer-events: none;
+                      overflow: hidden;
+                    }
+                    .aurora-glow {
+                      position: absolute;
+                      border-radius: 50%;
+                      filter: blur(80px);
+                      opacity: 0.34;
+                    }
+                    .aurora-a {
+                      width: 56vw; height: 48vh; top: -12vh; left: -10vw;
+                      background: radial-gradient(circle, rgba(56, 189, 248, 0.65), transparent 70%);
+                    }
+                    .aurora-b {
+                      width: 50vw; height: 46vh; top: 8vh; right: -12vw;
+                      background: radial-gradient(circle, rgba(244, 63, 94, 0.34), rgba(56, 189, 248, 0.18), transparent 70%);
+                    }
+                    .aurora-c {
+                      width: 55vw; height: 42vh; bottom: -14vh; left: 20vw;
+                      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 72%);
+                    }
+
+                    #snow-canvas {
+                      position: fixed;
+                      inset: 0;
+                      width: 100%;
+                      height: 100%;
+                      z-index: 3;
+                      pointer-events: none;
+                    }
+
+                    .garland-wrap {
+                      position: fixed;
+                      top: 0; left: 0; width: 100%; height: 42px;
+                      z-index: 40;
+                      pointer-events: none;
+                      overflow: hidden;
+                    }
+                    .garland-svg { width: 100%; height: 42px; display: block; }
+                    .garland-wire { fill: none; stroke: rgba(186, 230, 253, 0.25); stroke-width: 1.2; }
+                    .bulb { animation: bulbPulse var(--dur, 2.5s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); }
+                    @keyframes bulbPulse { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+
+                    /* ===== ШАПКА НАВИГАЦИИ ===== */
+                    .topbar {
+                      position: sticky;
+                      top: 0;
+                      z-index: 50;
+                      backdrop-filter: blur(14px);
+                      -webkit-backdrop-filter: blur(14px);
+                      background: rgba(5, 11, 24, 0.72);
+                      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+                    }
+                    .topbar-inner {
+                      max-width: 1180px;
+                      margin: 0 auto;
+                      padding: 14px 20px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      gap: 12px;
+                    }
+                    .brand {
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                      text-decoration: none;
+                      color: #fff;
+                    }
+                    .brand-mark {
+                      font-family: "Unbounded", sans-serif;
+                      font-weight: 800;
+                      font-size: 15px;
+                      letter-spacing: 0.04em;
+                    }
+                    .brand-mark span { color: var(--crimson); }
+                    .brand-sub {
+                      font-size: 12px;
+                      color: var(--muted);
+                      font-weight: 600;
+                    }
+                    .nav-actions {
+                      display: flex;
+                      align-items: center;
+                      gap: 10px;
+                    }
+                    .nav-link {
+                      color: var(--ice-bright);
+                      text-decoration: none;
+                      font-size: 13px;
+                      font-weight: 600;
+                      padding: 7px 12px;
+                      border-radius: 999px;
+                      transition: background 0.2s ease, color 0.2s ease;
+                    }
+                    .nav-link:hover {
+                      background: rgba(125, 211, 252, 0.12);
+                    }
+                    .snow-btn {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 6px;
+                      border: 1px solid rgba(147, 197, 253, 0.28);
+                      background: rgba(12, 27, 54, 0.72);
+                      color: var(--ice-bright);
+                      font-family: inherit;
+                      font-size: 12px;
+                      font-weight: 700;
+                      padding: 7px 12px;
+                      border-radius: 999px;
+                      cursor: pointer;
+                      transition: border-color 0.2s ease, opacity 0.2s ease;
+                    }
+                    .snow-btn:hover { border-color: var(--ice); }
+                    .snow-btn.off { opacity: 0.5; }
+
+                    .nav-cta {
+                      text-decoration: none;
+                      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+                      color: #fff;
+                      font-size: 13px;
+                      font-weight: 700;
+                      padding: 8px 16px;
+                      border-radius: 999px;
+                      box-shadow: 0 6px 20px var(--crimson-glow);
+                      transition: transform 0.2s ease, box-shadow 0.2s ease;
+                    }
+                    .nav-cta:hover {
+                      transform: translateY(-1px);
+                      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.56);
+                    }
+
+                    /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
+                    .page {
+                      position: relative;
+                      z-index: 10;
+                    }
+                    .container {
+                      max-width: 1180px;
+                      margin: 0 auto;
+                      padding: 0 20px;
+                    }
+
+                    /* ===== HERO СЕКЦИЯ ===== */
+                    .hero {
+                      padding: 56px 0 42px;
+                    }
+                    .hero-grid {
+                      display: grid;
+                      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                      gap: 44px;
+                      align-items: center;
+                    }
+                    .hero-pill {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      padding: 6px 14px;
+                      border-radius: 999px;
+                      font-size: 12px;
+                      font-weight: 700;
+                      letter-spacing: 0.06em;
+                      text-transform: uppercase;
+                      color: var(--ice-bright);
+                      background: rgba(14, 34, 68, 0.72);
+                      border: 1px solid rgba(125, 211, 252, 0.34);
+                      margin-bottom: 18px;
+                    }
+                    .hero-pill-dot {
+                      width: 8px; height: 8px; border-radius: 50%;
+                      background: var(--crimson);
+                      box-shadow: 0 0 10px var(--crimson);
+                    }
+                    .hero h1 {
+                      font-family: "Unbounded", sans-serif;
+                      font-size: clamp(28px, 4.6vw, 52px);
+                      font-weight: 800;
+                      line-height: 1.08;
+                      letter-spacing: -0.025em;
+                      margin-bottom: 18px;
+                      text-transform: uppercase;
+                    }
+                    .hero h1 .accent-red {
+                      color: var(--crimson);
+                      text-shadow: 0 0 32px rgba(244, 63, 94, 0.42);
+                    }
+                    .hero h1 .accent-ice {
+                      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 90%);
+                      -webkit-background-clip: text;
+                      background-clip: text;
+                      color: transparent;
+                    }
+                    .hero-bio {
+                      color: var(--muted);
+                      font-size: 16px;
+                      max-width: 520px;
+                      margin-bottom: 26px;
+                    }
+                    .hero-buttons {
+                      display: flex;
+                      flex-wrap: wrap;
+                      gap: 12px;
+                      align-items: center;
+                    }
+                    .btn-primary {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 10px;
+                      text-decoration: none;
+                      color: #fff;
+                      font-weight: 700;
+                      font-size: 15px;
+                      padding: 14px 26px;
+                      border-radius: 999px;
+                      background: linear-gradient(135deg, var(--crimson) 0%, #be123c 100%);
+                      box-shadow: 0 12px 30px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.28);
+                      transition: transform 0.2s ease, box-shadow 0.2s ease;
+                    }
+                    .btn-primary:hover {
+                      transform: translateY(-2px);
+                      box-shadow: 0 16px 36px rgba(244, 63, 94, 0.56);
+                    }
+                    .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
+
+                    .btn-secondary {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      text-decoration: none;
+                      color: var(--ice-bright);
+                      font-weight: 700;
+                      font-size: 15px;
+                      padding: 14px 24px;
+                      border-radius: 999px;
+                      background: rgba(12, 27, 54, 0.72);
+                      border: 1px solid rgba(125, 211, 252, 0.34);
+                      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+                    }
+                    .btn-secondary:hover {
+                      transform: translateY(-2px);
+                      border-color: var(--ice);
+                      background: rgba(20, 44, 86, 0.85);
+                    }
+
+                    .snow-hint {
+                      margin-top: 18px;
+                      font-size: 12px;
+                      color: rgba(186, 230, 253, 0.72);
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 6px;
+                    }
+
+                    /* ===== СТОПКА ЛУЧШИХ РИЛСОВ В HERO ===== */
+                    .deck-wrap {
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      gap: 16px;
+                    }
+                    .deck-stage {
+                      position: relative;
+                      width: 270px;
+                      height: 440px;
+                    }
+                    .deck-card {
+                      position: absolute;
+                      inset: 0;
+                      border-radius: 24px;
+                      overflow: hidden;
+                      background: #071329;
+                      border: 1.5px solid rgba(125, 211, 252, 0.36);
+                      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+                      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease;
+                      cursor: pointer;
+                    }
+                    .deck-card.pos-0 {
+                      z-index: 3;
+                      transform: translateX(0) rotate(0deg) scale(1);
+                      opacity: 1;
+                      border-color: rgba(244, 63, 94, 0.65);
+                      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 34px rgba(56, 189, 248, 0.22);
+                    }
+                    .deck-card.pos-1 {
+                      z-index: 2;
+                      transform: translateX(34px) translateY(10px) rotate(6deg) scale(0.92);
+                      opacity: 0.65;
+                      filter: brightness(0.75);
+                    }
+                    .deck-card.pos-2 {
+                      z-index: 1;
+                      transform: translateX(-34px) translateY(12px) rotate(-6deg) scale(0.9);
+                      opacity: 0.55;
+                      filter: brightness(0.68);
+                    }
+                    .deck-card.pos-hidden {
+                      z-index: 0;
+                      transform: scale(0.84);
+                      opacity: 0;
+                      pointer-events: none;
+                    }
+                    .deck-card img {
+                      width: 100%; height: 100%; object-fit: cover; display: block;
+                    }
+                    .deck-card-label {
+                      position: absolute;
+                      left: 14px; right: 14px; bottom: 14px;
+                      z-index: 3;
+                      font-size: 13px;
+                      font-weight: 700;
+                      color: #fff;
+                      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+                    }
+                    .deck-controls {
+                      display: flex;
+                      align-items: center;
+                      gap: 12px;
+                    }
+                    .deck-arrow {
+                      width: 34px; height: 34px;
+                      border-radius: 50%;
+                      border: 1px solid rgba(147, 197, 253, 0.3);
+                      background: rgba(11, 24, 48, 0.8);
+                      color: var(--ice-bright);
+                      font-size: 15px;
+                      cursor: pointer;
+                      transition: border-color 0.2s ease, background 0.2s ease;
+                    }
+                    .deck-arrow:hover {
+                      border-color: var(--crimson);
+                      background: rgba(244, 63, 94, 0.2);
+                    }
+                    .deck-dots {
+                      display: flex;
+                      gap: 6px;
+                      align-items: center;
+                    }
+                    .deck-dot {
+                      width: 7px; height: 7px;
+                      border-radius: 999px;
+                      background: rgba(147, 197, 253, 0.3);
+                      border: none;
+                      cursor: pointer;
+                      transition: width 0.25s ease, background 0.25s ease;
+                    }
+                    .deck-dot.active {
+                      width: 22px;
+                      background: var(--crimson);
+                      box-shadow: 0 0 10px var(--crimson-glow);
+                    }
+
+                    /* ===== БЕГУЩАЯ СТРОКА ===== */
+                    .marquee {
+                      margin: 18px 0 46px;
+                      border-top: 1px solid rgba(147, 197, 253, 0.14);
+                      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+                      background: rgba(6, 15, 32, 0.62);
+                      overflow: hidden;
+                      padding: 13px 0;
+                    }
+                    .marquee-track {
+                      display: flex;
+                      width: max-content;
+                      gap: 28px;
+                      animation: marqueeScroll 24s linear infinite;
+                    }
+                    .marquee-item {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 28px;
+                      font-family: "Unbounded", sans-serif;
+                      font-size: 12px;
+                      font-weight: 600;
+                      letter-spacing: 0.14em;
+                      text-transform: uppercase;
+                      color: var(--ice-bright);
+                      white-space: nowrap;
+                    }
+                    .marquee-dot {
+                      width: 6px; height: 6px; border-radius: 50%;
+                      background: var(--crimson);
+                      box-shadow: 0 0 8px var(--crimson);
+                    }
+                    @keyframes marqueeScroll {
+                      0% { transform: translateX(0); }
+                      100% { transform: translateX(-50%); }
+                    }
+
+                    /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» (РАСКИДАННАЯ СЕТКА НА ПК) ===== */
+                    .portfolio-sec {
+                      padding: 18px 0 64px;
+                    }
+                    .sec-head {
+                      margin-bottom: 42px;
+                    }
+                    .sec-kicker {
+                      display: inline-flex;
+                      align-items: center;
+                      gap: 8px;
+                      font-size: 12px;
+                      font-weight: 700;
+                      letter-spacing: 0.14em;
+                      text-transform: uppercase;
+                      color: var(--crimson);
+                      margin-bottom: 8px;
+                    }
+                    .sec-head h2 {
+                      font-family: "Unbounded", sans-serif;
+                      font-size: clamp(28px, 4.4vw, 48px);
+                      font-weight: 800;
+                      letter-spacing: -0.025em;
+                      text-transform: uppercase;
+                      margin-bottom: 10px;
+                    }
+                    .sec-head p {
+                      color: var(--muted);
+                      font-size: 15px;
+                      max-width: 560px;
+                    }
+
+                    .portfolio-grid {
+                      display: grid;
+                      grid-template-columns: repeat(3, minmax(0, 1fr));
+                      gap: 34px 28px;
+                      align-items: start;
+                    }
+
+                    .reel-card {
+                      position: relative;
+                      background: var(--card-bg);
+                      border: 1px solid var(--card-border);
+                      border-top-color: rgba(224, 242, 254, 0.34);
+                      border-radius: 26px;
+                      padding: 14px;
+                      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+                      opacity: 0;
+                      transform: translateY(34px) scale(0.96);
+                      transition:
+                        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                        border-color 0.28s ease,
+                        box-shadow 0.32s ease;
+                    }
+                    .reel-card.visible {
+                      opacity: 1;
+                      transform: translateY(0) scale(1);
+                    }
+
+                    /* «Раскиданный» журнальный эффект на больших экранах */
+                    @media (min-width: 960px) {
+                      .reel-card.visible:nth-child(3n+1) {
+                        transform: rotate(-1.6deg) translateY(0px);
+                      }
+                      .reel-card.visible:nth-child(3n+2) {
+                        transform: rotate(0.9deg) translateY(34px);
+                      }
+                      .reel-card.visible:nth-child(3n+3) {
+                        transform: rotate(1.6deg) translateY(-10px);
+                      }
+                      .reel-card.visible:hover,
+                      .reel-card.visible.is-playing {
+                        transform: rotate(0deg) translateY(-6px) scale(1.015);
+                        transition-delay: 0ms;
+                      }
+                    }
+
+                    .reel-card:hover {
+                      border-color: rgba(125, 211, 252, 0.55);
+                      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), 0 0 28px rgba(56, 189, 248, 0.16);
+                    }
+                    .reel-card.is-playing {
+                      border-color: rgba(244, 63, 94, 0.72);
+                      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.56), 0 0 32px rgba(244, 63, 94, 0.24);
+                    }
+
+                    .reel-media {
+                      position: relative;
+                      width: 100%;
+                      border-radius: 18px;
+                      overflow: hidden;
+                      background: radial-gradient(circle at 50% 35%, #122a54 0%, #050d1e 100%);
+                      border: 1px solid rgba(186, 230, 253, 0.14);
+                    }
+                    .reel-media.is-vertical { aspect-ratio: 9 / 16; }
+                    .reel-media.is-wide { aspect-ratio: 16 / 9; }
+
+                    .reel-cover {
+                      position: absolute;
+                      inset: 0;
+                      cursor: pointer;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      user-select: none;
+                      -webkit-tap-highlight-color: transparent;
+                    }
+                    .reel-poster {
+                      position: absolute;
+                      inset: 0;
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    .reel-card:hover .reel-poster {
+                      transform: scale(1.045);
+                    }
+                    .reel-vignette {
+                      position: absolute;
+                      inset: 0;
+                      background: linear-gradient(180deg, rgba(4,9,22,0.32) 0%, rgba(4,9,22,0.12) 45%, rgba(4,9,22,0.72) 100%);
+                    }
+                    .reel-num {
+                      position: absolute;
+                      top: 12px; left: 12px; z-index: 2;
+                      font-family: "Unbounded", sans-serif;
+                      font-size: 11px;
+                      font-weight: 700;
+                      color: var(--ice-bright);
+                      background: rgba(5, 13, 30, 0.72);
+                      border: 1px solid rgba(147, 197, 253, 0.3);
+                      padding: 4px 10px;
+                      border-radius: 999px;
+                    }
+                    .reel-tag {
+                      position: absolute;
+                      top: 12px; right: 12px; z-index: 2;
+                      font-size: 11px;
+                      font-weight: 700;
+                      color: #fff;
+                      background: rgba(244, 63, 94, 0.85);
+                      padding: 4px 10px;
+                      border-radius: 999px;
+                      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
+                    }
+
+                    /* Кастомная красная кнопка Play */
+                    .play-btn {
+                      position: relative;
+                      z-index: 3;
+                      width: 66px;
+                      height: 66px;
+                      border-radius: 50%;
+                      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+                      color: #fff;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.22), 0 12px 28px rgba(0, 0, 0, 0.5);
+                      transition: transform 0.25s ease, box-shadow 0.25s ease;
+                    }
+                    .play-btn svg {
+                      width: 26px; height: 26px; fill: currentColor; margin-left: 3px;
+                    }
+                    .reel-cover:hover .play-btn,
+                    .deck-card.pos-0:hover .play-btn {
+                      transform: scale(1.1);
+                      box-shadow: 0 0 0 12px rgba(244, 63, 94, 0.32), 0 16px 34px rgba(244, 63, 94, 0.5);
+                    }
+                    .play-hint {
+                      position: absolute;
+                      bottom: 14px; left: 12px; right: 12px; z-index: 2;
+                      text-align: center;
+                      font-size: 12px;
+                      font-weight: 600;
+                      color: rgba(240, 249, 255, 0.9);
+                      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+                    }
+
+                    .reel-player-slot {
+                      position: absolute;
+                      inset: 0;
+                      display: none;
+                      background: #000;
+                      z-index: 5;
+                    }
+                    .reel-card.is-playing .reel-cover { display: none; }
+                    .reel-card.is-playing .reel-player-slot { display: block; }
+                    .reel-player-slot iframe,
+                    .reel-player-slot video {
+                      width: 100%; height: 100%; border: 0; display: block; background: #000;
+                    }
+
+                    .reel-meta {
+                      padding: 14px 6px 4px;
+                    }
+                    .reel-meta-top {
+                      display: flex;
+                      align-items: center;
+                      justify-content: space-between;
+                      gap: 8px;
+                    }
+                    .reel-title {
+                      font-size: 17px;
+                      font-weight: 800;
+                      color: #fff;
+                    }
+                    .reel-sub {
+                      margin-top: 4px;
+                      font-size: 13px;
+                      color: var(--muted);
+                    }
+                    .modal-expand-btn {
+                      flex-shrink: 0;
+                      width: 30px; height: 30px;
+                      border-radius: 10px;
+                      border: 1px solid rgba(147, 197, 253, 0.25);
+                      background: rgba(14, 34, 68, 0.6);
+                      color: var(--ice-bright);
+                      font-size: 14px;
+                      cursor: pointer;
+                      transition: border-color 0.2s ease, background 0.2s ease;
+                    }
+                    .modal-expand-btn:hover {
+                      border-color: var(--crimson);
+                      background: rgba(244, 63, 94, 0.2);
+                    }
+
+                    /* ===== ФИНАЛЬНЫЙ БЛОК И ПОДПИСЬ ===== */
+                    .cta-footer {
+                      margin: 44px auto 0;
+                      padding: 38px 24px;
+                      text-align: center;
+                      border-radius: 28px;
+                      background: linear-gradient(145deg, rgba(14, 32, 64, 0.84) 0%, rgba(8, 17, 36, 0.9) 100%);
+                      border: 1px solid rgba(125, 211, 252, 0.26);
+                      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+                    }
+                    .cta-footer h3 {
+                      font-family: "Unbounded", sans-serif;
+                      font-size: clamp(20px, 3vw, 30px);
+                      font-weight: 800;
+                      margin-bottom: 10px;
+                    }
+                    .cta-footer h3 span { color: var(--crimson); }
+                    .cta-footer p {
+                      color: var(--muted);
+                      max-width: 480px;
+                      margin: 0 auto 22px;
+                      font-size: 15px;
+                    }
+
+                    .made-by {
+                      margin: 28px auto 76px;
+                      width: fit-content;
+                      display: flex;
+                      align-items: center;
+                      gap: 9px;
+                      padding: 9px 18px;
+                      border-radius: 999px;
+                      background: rgba(9, 20, 42, 0.82);
+                      border: 1px solid rgba(147, 197, 253, 0.26);
+                      color: #e0f2fe;
+                      font-size: 13px;
+                      font-weight: 700;
+                      letter-spacing: 0.03em;
+                    }
+                    .made-by-dot {
+                      width: 8px; height: 8px; border-radius: 50%;
+                      background: var(--crimson);
+                      box-shadow: 0 0 12px var(--crimson);
+                    }
+
+                    /* ===== МОДАЛЬНОЕ ОКНО ПРОСМОТРА ===== */
+                    .video-modal {
+                      position: fixed;
+                      inset: 0;
+                      z-index: 150;
+                      background: rgba(3, 7, 18, 0.88);
+                      backdrop-filter: blur(10px);
+                      -webkit-backdrop-filter: blur(10px);
+                      display: none;
+                      align-items: center;
+                      justify-content: center;
+                      padding: 20px;
+                    }
+                    .video-modal.open { display: flex; }
+                    .modal-box {
+                      position: relative;
+                      width: min(410px, 92vw);
+                      aspect-ratio: 9 / 16;
+                      max-height: 86vh;
+                      border-radius: 22px;
+                      overflow: hidden;
+                      background: #000;
+                      border: 1.5px solid rgba(244, 63, 94, 0.55);
+                      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+                    }
+                    .modal-box iframe,
+                    .modal-box video {
+                      width: 100%; height: 100%; border: 0; display: block;
+                    }
+                    .modal-close {
+                      position: fixed;
+                      top: 18px; right: 18px;
+                      width: 44px; height: 44px;
+                      border-radius: 50%;
+                      border: 1px solid rgba(255,255,255,0.28);
+                      background: rgba(12, 24, 48, 0.9);
+                      color: #fff;
+                      font-size: 22px;
+                      cursor: pointer;
+                      z-index: 160;
+                    }
+                    .modal-close:hover { background: var(--crimson); border-color: var(--crimson); }
+
+                    /* ===== СУГРОБЫ ВНИЗУ ===== */
+                    .snowdrifts {
+                      position: fixed;
+                      bottom: 0; left: 0; width: 100%; height: 78px;
+                      z-index: 2; pointer-events: none;
+                    }
+                    .snowdrifts svg { width: 100%; height: 100%; display: block; }
+
+                    /* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ (БЕЗ ТОРМОЗОВ) ===== */
+                    @media (max-width: 959px) {
+                      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 34px; }
+                      .hero-bio { margin-left: auto; margin-right: auto; }
+                      .hero-buttons { justify-content: center; }
+                      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+                    }
+                    @media (max-width: 640px) {
+                      .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5, 11, 24, 0.94); }
+                      .aurora-glow { filter: blur(55px); opacity: 0.25; }
+                      .brand-sub, .nav-link, .snow-btn span { display: none; }
+                      .hero { padding: 34px 0 28px; }
+                      .deck-stage { width: 230px; height: 375px; }
+                      .portfolio-grid { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; gap: 24px; }
+                      .reel-card { padding: 12px; }
+                    }
+
+                    /* Скрытие сторонней плашки хостинга */
+                    a[href*="netlify" i],
+                    [id*="netlify" i],
+                    [class*="netlify" i],
+                    iframe[src*="netlify" i] {
+                      display: none !important;
+                      visibility: hidden !important;
+                      opacity: 0 !important;
+                      pointer-events: none !important;
+                    }
+                  </style>
+                </head>
+                <body>
+                  <div class="preloader" id="preloader">
+                    <div class="loader-box">
+                      <div class="loader-initials">{{INITIALS}}<span>.</span></div>
+                      <div class="loader-sub">PORTFOLIO</div>
+                    </div>
+                    <div class="loader-pct" id="loaderPct">0%</div>
+                    <div class="loader-caption">{{OWNER_NAME}}</div>
+                  </div>
+
+                  <div class="scroll-progress" id="scrollProgress"></div>
+                  {{AVATAR_LAYER}}
+
+                  <div class="aurora-bg" aria-hidden="true">
+                    <div class="aurora-glow aurora-a"></div>
+                    <div class="aurora-glow aurora-b"></div>
+                    <div class="aurora-glow aurora-c"></div>
+                  </div>
+
+                  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+                  <div class="garland-wrap" aria-hidden="true">
+                    <svg class="garland-svg" id="garlandSvg" preserveAspectRatio="none"></svg>
+                  </div>
+
+                  <header class="topbar">
+                    <div class="topbar-inner">
+                      <a class="brand" href="#">
+                        <span class="brand-mark">{{OWNER_NAME}}<span>.</span></span>
+                        <span class="brand-sub">Портфолио</span>
+                      </a>
+                      <nav class="nav-actions">
+                        <a class="nav-link" href="#portfolio">Портфолио</a>
+                        <button class="snow-btn" id="snowToggle" type="button" title="Включить или выключить снег">❄️ <span>Снег</span></button>
+                        <a class="nav-cta" href="{{TG_LINK}}" target="_blank" rel="noopener">Написать</a>
+                      </nav>
+                    </div>
+                  </header>
+
+                  <div class="page">
+                    <section class="hero">
+                      <div class="container hero-grid">
+                        <div class="hero-left">
+                          <div class="hero-pill">
+                            <span class="hero-pill-dot"></span>
+                            <span>{{HERO_BADGE}}</span>
+                          </div>
+                          <h1>
+                            <span class="accent-ice">{{HERO_TITLE_WHITE}}</span><br>
+                            <span class="accent-red">{{HERO_TITLE_ACCENT}}</span><br>
+                            <span>{{HERO_TITLE_END}}</span>
+                          </h1>
+                          <p class="hero-bio">{{OWNER_BIO}}</p>
+                          <div class="hero-buttons">
+                            <a class="btn-primary" href="{{TG_LINK}}" target="_blank" rel="noopener">
+                              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
+                              <span>{{CTA_TEXT}}</span>
+                            </a>
+                            <a class="btn-secondary" href="#portfolio">Смотреть портфолио ↓</a>
+                          </div>
+                          <div class="snow-hint">❄️ Совет: проведите мышкой или пальцем по фону, чтобы раскидать снег</div>
+                        </div>
+
+                        <div class="deck-wrap">
+                          <div class="deck-stage" id="heroDeck"></div>
+                          <div class="deck-controls">
+                            <button class="deck-arrow" id="deckPrev" type="button" aria-label="Предыдущий">←</button>
+                            <div class="deck-dots" id="deckDots"></div>
+                            <button class="deck-arrow" id="deckNext" type="button" aria-label="Следующий">→</button>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <div class="marquee" aria-hidden="true">
+                      <div class="marquee-track">
+                        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
+                        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
+                      </div>
+                    </div>
+
+                    <section class="portfolio-sec" id="portfolio">
+                      <div class="container">
+                        <div class="sec-head reveal">
+                          <div class="sec-kicker">● Избранные ролики ({{REELS_COUNT}})</div>
+                          <h2>Моё портфолио</h2>
+                          <p>Нажмите на любой ролик — видео включится прямо здесь со звуком. Кнопка ⤢ открывает просмотр крупнее.</p>
+                        </div>
+
+                        <div class="portfolio-grid">
+                          {{GRID_CARDS}}
+                        </div>
+
+                        <div class="cta-footer reveal">
+                          <h3>Хотите такой же <span>монтаж</span>?</h3>
+                          <p>Напишите в Telegram — обсудим идею, формат и сделаем ролики, которые цепляют взгляд.</p>
+                          <a class="btn-primary" href="{{TG_LINK}}" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
+                            <span>{{CTA_TEXT}}</span>
+                          </a>
+                        </div>
+
+                        <div class="made-by">
+                          <span class="made-by-dot"></span>
+                          <span>{{SIGNATURE}}</span>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+
+                  <div class="video-modal" id="videoModal" aria-hidden="true">
+                    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+                    <div class="modal-box" id="modalBox"></div>
+                  </div>
+
+                  <div class="snowdrifts" aria-hidden="true">
+                    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="driftBack" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.14"/>
+                          <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.01"/>
+                        </linearGradient>
+                        <linearGradient id="driftFront" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.18"/>
+                          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,78 C240,28 460,104 760,62 C1040,22 1260,88 1440,54 L1440,120 L0,120 Z" fill="url(#driftBack)"/>
+                      <path d="M0,96 C290,56 580,118 920,76 C1160,46 1320,96 1440,80 L1440,120 L0,120 Z" fill="url(#driftFront)"/>
+                    </svg>
+                  </div>
+
+                  <script>
+                    const REELS_DATA = {{DECK_JSON}};
+
+                    // 1. Быстрый прелоадер (0 -> 100%)
+                    (function runPreloader() {
+                      const pre = document.getElementById('preloader');
+                      const pctEl = document.getElementById('loaderPct');
+                      let p = 0;
+                      const timer = setInterval(() => {
+                        p += Math.floor(14 + Math.random() * 20);
+                        if (p >= 100) {
+                          p = 100;
+                          pctEl.textContent = '100%';
+                          clearInterval(timer);
+                          setTimeout(() => pre.classList.add('done'), 180);
+                        } else {
+                          pctEl.textContent = p + '%';
+                        }
+                      }, 55);
+                    })();
+
+                    // 2. Полоска прогресса прокрутки
+                    const progressEl = document.getElementById('scrollProgress');
+                    function updateProgress() {
+                      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+                      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+                    }
+                    window.addEventListener('scroll', updateProgress, { passive: true });
+                    updateProgress();
+
+                    // 3. Плавное появление элементов при прокрутке
+                    const observer = new IntersectionObserver((entries) => {
+                      entries.forEach(e => {
+                        if (e.isIntersecting) {
+                          e.target.classList.add('visible');
+                          observer.unobserve(e.target);
+                        }
+                      });
+                    }, { threshold: 0.08 });
+                    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+                    // 4. Воспроизведение по клику (один активный плеер, чтобы не тормозил телефон)
+                    function createPlayerNode(embed, direct) {
+                      if (direct) {
+                        const v = document.createElement('video');
+                        v.src = embed;
+                        v.controls = true;
+                        v.autoplay = true;
+                        v.playsInline = true;
+                        return v;
+                      }
+                      const ifr = document.createElement('iframe');
+                      ifr.src = embed;
+                      ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+                      ifr.allowFullscreen = true;
+                      return ifr;
+                    }
+
+                    let activeCard = null;
+                    function stopInlineVideo() {
+                      if (!activeCard) return;
+                      activeCard.classList.remove('is-playing');
+                      const slot = activeCard.querySelector('.reel-player-slot');
+                      if (slot) slot.innerHTML = '';
+                      activeCard = null;
+                    }
+
+                    function playInlineCard(card) {
+                      if (activeCard === card) return;
+                      stopInlineVideo();
+                      const embed = card.dataset.embed;
+                      const direct = card.dataset.direct === 'true';
+                      const slot = card.querySelector('.reel-player-slot');
+                      if (!embed || !slot) return;
+                      slot.innerHTML = '';
+                      slot.appendChild(createPlayerNode(embed, direct));
+                      card.classList.add('is-playing');
+                      activeCard = card;
+                    }
+
+                    // Модальный просмотр (для Hero-стопки и кнопки ⤢)
+                    const modal = document.getElementById('videoModal');
+                    const modalBox = document.getElementById('modalBox');
+                    function openVideoModal(embed, direct) {
+                      stopInlineVideo();
+                      modalBox.innerHTML = '';
+                      modalBox.appendChild(createPlayerNode(embed, direct));
+                      modal.classList.add('open');
+                      modal.setAttribute('aria-hidden', 'false');
+                    }
+                    function closeVideoModal() {
+                      modal.classList.remove('open');
+                      modal.setAttribute('aria-hidden', 'true');
+                      modalBox.innerHTML = '';
+                    }
+                    document.getElementById('modalClose').addEventListener('click', closeVideoModal);
+                    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
+                    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideoModal(); });
+
+                    document.querySelectorAll('.reel-card').forEach(card => {
+                      const cover = card.querySelector('.reel-cover');
+                      const expandBtn = card.querySelector('.modal-expand-btn');
+                      if (cover) {
+                        cover.addEventListener('click', () => playInlineCard(card));
+                        cover.addEventListener('keydown', (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playInlineCard(card); }
+                        });
+                      }
+                      if (expandBtn) {
+                        expandBtn.addEventListener('click', () => {
+                          openVideoModal(card.dataset.embed, card.dataset.direct === 'true');
+                        });
+                      }
+                    });
+
+                    // 5. Интерактивная стопка лучших рилсов в Hero
+                    (function initHeroDeck() {
+                      const stage = document.getElementById('heroDeck');
+                      const dotsWrap = document.getElementById('deckDots');
+                      const items = REELS_DATA.slice(0, 4);
+                      if (!items.length) return;
+
+                      let idx = 0;
+                      const cards = [];
+                      const dots = [];
+
+                      items.forEach((item, i) => {
+                        const el = document.createElement('div');
+                        el.className = 'deck-card';
+                        el.innerHTML =
+                          (item.poster ? `<img src="${item.poster}" alt="${item.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : '') +
+                          `<div class="reel-vignette"></div>` +
+                          `<span class="reel-num">${item.num}</span>` +
+                          (item.tag ? `<span class="reel-tag">${item.tag}</span>` : '') +
+                          `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;">` +
+                          `  <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>` +
+                          `</div>` +
+                          `<div class="deck-card-label">${item.title}</div>`;
+                        el.addEventListener('click', () => {
+                          if (i === idx) openVideoModal(item.embed, item.direct);
+                          else { idx = i; render(); }
+                        });
+                        stage.appendChild(el);
+                        cards.push(el);
+
+                        const d = document.createElement('button');
+                        d.type = 'button';
+                        d.className = 'deck-dot';
+                        d.addEventListener('click', () => { idx = i; render(); });
+                        dotsWrap.appendChild(d);
+                        dots.push(d);
+                      });
+
+                      function render() {
+                        const n = items.length;
+                        cards.forEach((c, i) => {
+                          c.classList.remove('pos-0', 'pos-1', 'pos-2', 'pos-hidden');
+                          const diff = (i - idx + n) % n;
+                          if (diff === 0) c.classList.add('pos-0');
+                          else if (diff === 1) c.classList.add('pos-1');
+                          else if (diff === n - 1) c.classList.add('pos-2');
+                          else c.classList.add('pos-hidden');
+                        });
+                        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+                      }
+                      document.getElementById('deckPrev').addEventListener('click', () => {
+                        idx = (idx - 1 + items.length) % items.length; render();
+                      });
+                      document.getElementById('deckNext').addEventListener('click', () => {
+                        idx = (idx + 1) % items.length; render();
+                      });
+                      render();
+                    })();
+
+                    // 6. Верхняя зимняя гирлянда (лёд + красный акцент)
+                    function buildGarland() {
+                      const svg = document.getElementById('garlandSvg');
+                      const w = Math.max(window.innerWidth, 320);
+                      svg.setAttribute('viewBox', `0 0 ${w} 42`);
+                      const colors = ['#7dd3fc', '#f43f5e', '#e0f2fe', '#38bdf8', '#fb7185'];
+                      const span = w < 520 ? 120 : 165;
+                      const arcs = Math.ceil(w / span);
+                      let d = 'M 0 2', bulbs = '', bi = 0;
+                      for (let i = 0; i < arcs; i++) {
+                        const x1 = i * span, x2 = Math.min(w, (i + 1) * span), mx = (x1 + x2) / 2, sag = 20;
+                        d += ` Q ${mx} ${sag} ${x2} 2`;
+                        for (let b = 1; b <= 3; b++) {
+                          const t = b / 4, omt = 1 - t;
+                          const bx = omt * omt * x1 + 2 * omt * t * mx + t * t * x2;
+                          const by = omt * omt * 2 + 2 * omt * t * sag + t * t * 2 + 3;
+                          const col = colors[bi % colors.length];
+                          const dur = (1.8 + (bi % 4) * 0.5).toFixed(2);
+                          const del = ((bi * 0.41) % 2.2).toFixed(2);
+                          bi++;
+                          bulbs += `<g class="bulb" style="--dur:${dur}s;--del:${del}s">
+                            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="${col}" opacity="0.22"/>
+                            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.3" fill="${col}"/>
+                          </g>`;
+                        }
+                      }
+                      svg.innerHTML = `<path class="garland-wire" d="${d}"/>${bulbs}`;
+                    }
+                    buildGarland();
+                    window.addEventListener('resize', buildGarland);
+
+                    // 7. БЫСТРЫЙ ИНТЕРАКТИВНЫЙ СНЕГ (можно разгонять мышкой / пальцем + салют по клику)
+                    (function initInteractiveSnow() {
+                      const canvas = document.getElementById('snow-canvas');
+                      const ctx = canvas.getContext('2d');
+                      const toggleBtn = document.getElementById('snowToggle');
+                      let enabled = true, w = 0, h = 0, dpr = 1;
+                      let flakes = [], bursts = [];
+                      let lastTime = performance.now(), elapsed = 0;
+
+                      const ptr = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, lastMove: 0 };
+
+                      function makeDotSprite() {
+                        const c = document.createElement('canvas');
+                        c.width = 32; c.height = 32;
+                        const g = c.getContext('2d');
+                        const gr = g.createRadialGradient(16, 16, 0, 16, 16, 15);
+                        gr.addColorStop(0, 'rgba(255,255,255,1)');
+                        gr.addColorStop(0.45, 'rgba(186,230,253,0.65)');
+                        gr.addColorStop(1, 'rgba(186,230,253,0)');
+                        g.fillStyle = gr;
+                        g.fillRect(0, 0, 32, 32);
+                        return c;
+                      }
+                      function makeCrystalSprite() {
+                        const c = document.createElement('canvas');
+                        c.width = 36; c.height = 36;
+                        const g = c.getContext('2d');
+                        g.translate(18, 18);
+                        g.strokeStyle = 'rgba(224,242,254,0.95)';
+                        g.lineWidth = 1.6; g.lineCap = 'round';
+                        g.beginPath();
+                        const r = 13;
+                        for (let i = 0; i < 3; i++) {
+                          const a = (i * Math.PI) / 3, cs = Math.cos(a), sn = Math.sin(a);
+                          g.moveTo(-cs * r, -sn * r); g.lineTo(cs * r, sn * r);
+                          const bd = r * 0.56, bl = r * 0.34;
+                          for (const dir of [-1, 1]) {
+                            const bx = dir * cs * bd, by = dir * sn * bd;
+                            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a + 0.55) * bl, by + dir * Math.sin(a + 0.55) * bl);
+                            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a - 0.55) * bl, by + dir * Math.sin(a - 0.55) * bl);
+                          }
+                        }
+                        g.stroke();
+                        return c;
+                      }
+                      const dotSprite = makeDotSprite();
+                      const crystalSprite = makeCrystalSprite();
+
+                      function makeFlake(randomY, layer) {
+                        const baseVy = layer === 0 ? (18 + Math.random() * 14)
+                                : layer === 1 ? (32 + Math.random() * 20) : (48 + Math.random() * 22);
+                        return {
+                          layer,
+                          crystal: layer === 2 && Math.random() < 0.38,
+                          x: Math.random() * (w || window.innerWidth),
+                          y: randomY ? Math.random() * (h || window.innerHeight) : -14 - Math.random() * 40,
+                          vx: 0,
+                          vy: baseVy,
+                          baseVy,
+                          size: layer === 0 ? (5 + Math.random() * 4) : layer === 1 ? (8 + Math.random() * 5) : (12 + Math.random() * 7),
+                          swayAmp: 8 + layer * 7 + Math.random() * 8,
+                          swaySpd: 0.7 + Math.random() * 0.9,
+                          phase: Math.random() * Math.PI * 2,
+                          angle: Math.random() * Math.PI * 2,
+                          rotSpd: (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.8),
+                          alpha: layer === 0 ? (0.30 + Math.random() * 0.2) : layer === 1 ? (0.50 + Math.random() * 0.25) : (0.72 + Math.random() * 0.26)
+                        };
+                      }
+
+                      function spawnBurst(bx, by) {
+                        if (!enabled) return;
+                        for (let i = 0; i < 16; i++) {
+                          const ang = Math.random() * Math.PI * 2;
+                          const spd = 70 + Math.random() * 180;
+                          bursts.push({
+                            x: bx, y: by,
+                            vx: Math.cos(ang) * spd,
+                            vy: Math.sin(ang) * spd - 30,
+                            size: 6 + Math.random() * 9,
+                            life: 1,
+                            red: Math.random() < 0.22
+                          });
+                        }
+                      }
+
+                      function resize() {
+                        dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+                        w = window.innerWidth; h = window.innerHeight;
+                        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        const targetCount = w < 640 ? 54 : 115;
+                        while (flakes.length < targetCount) flakes.push(makeFlake(true, flakes.length % 3));
+                        if (flakes.length > targetCount) flakes.length = targetCount;
+                      }
+
+                      function updatePointer(x, y) {
+                        const now = performance.now();
+                        if (ptr.active) {
+                          ptr.vx = Math.max(-45, Math.min(45, (x - ptr.x) * 0.8));
+                          ptr.vy = Math.max(-45, Math.min(45, (y - ptr.y) * 0.8));
+                        }
+                        ptr.x = x; ptr.y = y; ptr.active = true; ptr.lastMove = now;
+                      }
+
+                      window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+                      window.addEventListener('touchmove', (e) => {
+                        if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                      }, { passive: true });
+                      window.addEventListener('pointerdown', (e) => {
+                        updatePointer(e.clientX, e.clientY);
+                        if (!e.target.closest('a, button, .reel-card, .deck-card, .video-modal')) {
+                          spawnBurst(e.clientX, e.clientY);
+                        }
+                      }, { passive: true });
+
+                      function frame(now) {
+                        requestAnimationFrame(frame);
+                        if (!enabled || document.hidden) { lastTime = now; return; }
+                        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+                        lastTime = now; elapsed += dt;
+
+                        if (now - ptr.lastMove > 140) { ptr.vx *= 0.85; ptr.vy *= 0.85; }
+                        const wind = Math.sin(elapsed * 0.4) * 14 + Math.sin(elapsed * 0.9) * 5;
+                        const radius = w < 640 ? 105 : 145;
+                        const rSq = radius * radius;
+
+                        ctx.clearRect(0, 0, w, h);
+
+                        for (let i = 0; i < flakes.length; i++) {
+                          const f = flakes[i];
+                          f.phase += f.swaySpd * dt;
+                          f.angle += f.rotSpd * dt;
+
+                          if (ptr.active) {
+                            const dx = f.x - ptr.x;
+                            const dy = f.y - ptr.y;
+                            const dSq = dx * dx + dy * dy;
+                            if (dSq < rSq && dSq > 1) {
+                              const dist = Math.sqrt(dSq);
+                              const force = (1 - dist / radius);
+                              const push = force * force * 620 * dt;
+                              f.vx += (dx / dist) * push + ptr.vx * force * 14 * dt;
+                              f.vy += (dy / dist) * push + ptr.vy * force * 14 * dt;
+                              f.rotSpd += (dx > 0 ? 1 : -1) * force * 0.25;
+                            }
+                          }
+
+                          f.vx *= Math.pow(0.22, dt);
+                          f.vy += (f.baseVy - f.vy) * Math.min(1, dt * 2.4);
+                          f.rotSpd *= Math.pow(0.75, dt);
+
+                          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp + wind * (0.4 + f.layer * 0.35)) * dt;
+                          f.y += f.vy * dt;
+
+                          if (f.y > h + 20) { flakes[i] = makeFlake(false, f.layer); continue; }
+                          if (f.y < -60) f.y = -14;
+                          if (f.x < -20) f.x = w + 16; else if (f.x > w + 20) f.x = -16;
+
+                          ctx.globalAlpha = f.alpha;
+                          if (f.crystal) {
+                            ctx.save();
+                            ctx.translate(f.x, f.y);
+                            ctx.rotate(f.angle);
+                            ctx.drawImage(crystalSprite, -f.size * 0.6, -f.size * 0.6, f.size * 1.2, f.size * 1.2);
+                            ctx.restore();
+                          } else {
+                            ctx.drawImage(dotSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+                          }
+                        }
+
+                        for (let i = bursts.length - 1; i >= 0; i--) {
+                          const b = bursts[i];
+                          b.life -= dt * 1.45;
+                          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+                          b.vx *= Math.pow(0.25, dt);
+                          b.vy += 120 * dt;
+                          b.x += b.vx * dt;
+                          b.y += b.vy * dt;
+                          ctx.globalAlpha = b.life;
+                          if (b.red) {
+                            ctx.fillStyle = '#fb7185';
+                            ctx.beginPath();
+                            ctx.arc(b.x, b.y, b.size * 0.25, 0, Math.PI * 2);
+                            ctx.fill();
+                          } else {
+                            ctx.drawImage(dotSprite, b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
+                          }
+                        }
+                        ctx.globalAlpha = 1;
+                      }
+
+                      toggleBtn.addEventListener('click', () => {
+                        enabled = !enabled;
+                        toggleBtn.classList.toggle('off', !enabled);
+                        if (!enabled) ctx.clearRect(0, 0, w, h);
+                        else lastTime = performance.now();
+                      });
+
+                      window.addEventListener('resize', resize);
+                      resize();
+                      requestAnimationFrame(frame);
+                    })();
+
+                    // 8. Перехват и скрытие сторонней плашки хостинга
+                    (function hideInjectedBadge() {
+                      const ownSelector = '.preloader, .scroll-progress, .avatar-backdrop, .aurora-bg, #snow-canvas, .garland-wrap, .topbar, .page, .video-modal, .snowdrifts';
+
+                      function conceal(el) {
+                        if (!el || el.nodeType !== 1) return;
+                        el.style.setProperty('display', 'none', 'important');
+                        el.style.setProperty('visibility', 'hidden', 'important');
+                        el.style.setProperty('opacity', '0', 'important');
+                        el.style.setProperty('pointer-events', 'none', 'important');
+                        el.style.setProperty('width', '0', 'important');
+                        el.style.setProperty('height', '0', 'important');
+                      }
+
+                      function looksLikeNetlify(el) {
+                        const tag = (el.tagName || '').toLowerCase();
+                        const id = (el.id || '').toLowerCase();
+                        const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+                        const href = (el.getAttribute && (el.getAttribute('href') || '') || '').toLowerCase();
+                        const src = (el.getAttribute && (el.getAttribute('src') || '') || '').toLowerCase();
+                        if (tag.includes('netlify') || id.includes('netlify') || cls.includes('netlify') || href.includes('netlify') || src.includes('netlify')) {
+                          return true;
+                        }
+                        const txt = (el.textContent || '').toLowerCase();
+                        if (txt.includes('powered by netlify')) return true;
+                        if (el.shadowRoot && (el.shadowRoot.textContent || '').toLowerCase().includes('netlify')) return true;
+                        return false;
+                      }
+
+                      function sweep() {
+                        document.querySelectorAll('a[href*="netlify" i], [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify" i]').forEach(el => {
+                          if (!el.closest(ownSelector)) conceal(el);
+                        });
+
+                        [document.body, document.documentElement].forEach(root => {
+                          if (!root) return;
+                          Array.from(root.children).forEach(el => {
+                            const tag = el.tagName;
+                            if (tag === 'HEAD' || tag === 'BODY' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') return;
+                            if (el.matches && el.matches(ownSelector)) return;
+
+                            const st = window.getComputedStyle(el);
+                            const isClosedShadowHost = el.children.length === 0 && (el.textContent || '').trim() === '' && !el.shadowRoot;
+                            if (looksLikeNetlify(el) || st.position === 'fixed' || tag.includes('-') || isClosedShadowHost) {
+                              conceal(el);
+                            }
+                          });
+                        });
+                      }
+
+                      sweep();
+                      document.addEventListener('DOMContentLoaded', sweep);
+                      window.addEventListener('load', sweep);
+                      setTimeout(sweep, 400);
+                      setTimeout(sweep, 1500);
+
+                      const mo = new MutationObserver(sweep);
+                      mo.observe(document.documentElement, { childList: true, subtree: true });
+                    })();
+                  </script>
+                </body>
+                </html>
+                """;
+
+        return template
+                .replace("{{OWNER_NAME}}", escapeHtml(OWNER_NAME))
+                .replace("{{INITIALS}}", escapeHtml(OWNER_INITIALS))
+                .replace("{{HERO_BADGE}}", escapeHtml(HERO_BADGE))
+                .replace("{{HERO_TITLE_WHITE}}", escapeHtml(HERO_TITLE_WHITE))
+                .replace("{{HERO_TITLE_ACCENT}}", escapeHtml(HERO_TITLE_ACCENT))
+                .replace("{{HERO_TITLE_END}}", escapeHtml(HERO_TITLE_END))
+                .replace("{{OWNER_BIO}}", escapeHtml(OWNER_BIO))
+                .replace("{{TG_LINK}}", tgLink)
+                .replace("{{CTA_TEXT}}", escapeHtml(CTA_BUTTON_TEXT))
+                .replace("{{REELS_COUNT}}", String.valueOf(reels.size()))
+                .replace("{{GRID_CARDS}}", gridHtml.toString())
+                .replace("{{DECK_JSON}}", deckJson.toString())
+                .replace("{{AVATAR_LAYER}}", avatarLayer)
+                .replace("{{SIGNATURE}}", escapeHtml(SIGNATURE_TEXT));
+    }
+
+    private static void startLocalServer() throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", LOCAL_PORT), 0);
+        server.createContext("/", exchange -> {
+            try {
+                String rawPath = exchange.getRequestURI().getRawPath();
+                String decoded = URLDecoder.decode(rawPath == null ? "/" : rawPath, StandardCharsets.UTF_8);
+                if (decoded.equals("/") || decoded.isBlank()) decoded = "/index.html";
+
+                Path file = SITE_OUT_DIR.resolve(decoded.substring(1)).normalize();
+                if (!file.startsWith(SITE_OUT_DIR.normalize()) || !Files.isRegularFile(file)) {
+                    byte[] msg = "404 Not Found".getBytes(StandardCharsets.UTF_8);
+                    exchange.sendResponseHeaders(404, msg.length);
+                    try (OutputStream os = exchange.getResponseBody()) { os.write(msg); }
+                    return;
+                }
+                byte[] bytes = Files.readAllBytes(file);
+                exchange.getResponseHeaders().set("Content-Type", "text/html; charset=UTF-8");
+                exchange.sendResponseHeaders(200, bytes.length);
+                try (OutputStream os = exchange.getResponseBody()) { os.write(bytes); }
+            } catch (IOException ignored) {
+            } finally {
+                exchange.close();
+            }
+        });
+        server.start();
+    }
+
+    private static String jsonQuote(String s) {
+        if (s == null) return "\"\"";
+        StringBuilder sb = new StringBuilder("\"");
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '"' -> sb.append("\\\"");
+                case '\\' -> sb.append("\\\\");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> sb.append(c);
+            }
+        }
+        return sb.append('"').toString();
+    }
+
+    private static String escapeHtml(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;");
+    }
+
+    private static void openBrowser(String url) {
+        try {
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                Desktop.getDesktop().browse(URI.create(url));
+            }
+        } catch (Exception ignored) {}
+    }
+}
