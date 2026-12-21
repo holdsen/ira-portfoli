@@ -86,9 +86,7 @@
       letter-spacing: -0.04em;
       color: #fff;
     }
-    .loader-initials span {
-      color: var(--crimson);
-    }
+    .loader-initials span { color: var(--crimson); }
     .loader-sub {
       font-size: 9px;
       letter-spacing: 0.22em;
@@ -132,7 +130,6 @@
       -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
       mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
     }
-
     .aurora-bg {
       position: fixed;
       inset: 0;
@@ -213,16 +210,8 @@
       letter-spacing: 0.04em;
     }
     .brand-mark span { color: var(--crimson); }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-link {
       color: var(--ice-bright);
       text-decoration: none;
@@ -232,9 +221,7 @@
       border-radius: 999px;
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .nav-link:hover {
-      background: rgba(125, 211, 252, 0.12);
-    }
+    .nav-link:hover { background: rgba(125, 211, 252, 0.12); }
     .snow-btn {
       display: inline-flex;
       align-items: center;
@@ -252,7 +239,6 @@
     }
     .snow-btn:hover { border-color: var(--ice); }
     .snow-btn.off { opacity: 0.5; }
-
     .nav-cta {
       text-decoration: none;
       background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
@@ -270,20 +256,11 @@
     }
 
     /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
-    .page {
-      position: relative;
-      z-index: 10;
-    }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .page { position: relative; z-index: 10; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
     /* ===== HERO СЕКЦИЯ ===== */
-    .hero {
-      padding: 56px 0 42px;
-    }
+    .hero { padding: 56px 0 42px; }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -329,18 +306,8 @@
       background-clip: text;
       color: transparent;
     }
-    .hero-bio {
-      color: var(--muted);
-      font-size: 16px;
-      max-width: 520px;
-      margin-bottom: 26px;
-    }
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    .hero-bio { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 26px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -360,7 +327,6 @@
       box-shadow: 0 16px 36px rgba(244, 63, 94, 0.56);
     }
     .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
-
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -380,7 +346,6 @@
       border-color: var(--ice);
       background: rgba(20, 44, 86, 0.85);
     }
-
     .snow-hint {
       margin-top: 18px;
       font-size: 12px;
@@ -391,17 +356,8 @@
     }
 
     /* ===== СТОПКА ЛУЧШИХ РИЛСОВ В HERO ===== */
-    .deck-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    .deck-stage {
-      position: relative;
-      width: 270px;
-      height: 440px;
-    }
+    .deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .deck-stage { position: relative; width: 270px; height: 440px; }
     .deck-card {
       position: absolute;
       inset: 0;
@@ -432,15 +388,8 @@
       opacity: 0.55;
       filter: brightness(0.68);
     }
-    .deck-card.pos-hidden {
-      z-index: 0;
-      transform: scale(0.84);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .deck-card img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .deck-card.pos-hidden { z-index: 0; transform: scale(0.84); opacity: 0; pointer-events: none; }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .deck-card-label {
       position: absolute;
       left: 14px; right: 14px; bottom: 14px;
@@ -450,11 +399,7 @@
       color: #fff;
       text-shadow: 0 2px 10px rgba(0,0,0,0.85);
     }
-    .deck-controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .deck-controls { display: flex; align-items: center; gap: 12px; }
     .deck-arrow {
       width: 34px; height: 34px;
       border-radius: 50%;
@@ -465,15 +410,8 @@
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .deck-arrow:hover {
-      border-color: var(--crimson);
-      background: rgba(244, 63, 94, 0.2);
-    }
-    .deck-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .deck-arrow:hover { border-color: var(--crimson); background: rgba(244, 63, 94, 0.2); }
+    .deck-dots { display: flex; gap: 6px; align-items: center; }
     .deck-dot {
       width: 7px; height: 7px;
       border-radius: 999px;
@@ -482,11 +420,7 @@
       cursor: pointer;
       transition: width 0.25s ease, background 0.25s ease;
     }
-    .deck-dot.active {
-      width: 22px;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson-glow);
-    }
+    .deck-dot.active { width: 22px; background: var(--crimson); box-shadow: 0 0 10px var(--crimson-glow); }
 
     /* ===== БЕГУЩАЯ СТРОКА ===== */
     .marquee {
@@ -497,12 +431,7 @@
       overflow: hidden;
       padding: 13px 0;
     }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      gap: 28px;
-      animation: marqueeScroll 24s linear infinite;
-    }
+    .marquee-track { display: flex; width: max-content; gap: 28px; animation: marqueeScroll 24s linear infinite; }
     .marquee-item {
       display: inline-flex;
       align-items: center;
@@ -515,23 +444,12 @@
       color: var(--ice-bright);
       white-space: nowrap;
     }
-    .marquee-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 8px var(--crimson);
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 8px var(--crimson); }
+    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» (РАСКИДАННАЯ СЕТКА НА ПК) ===== */
-    .portfolio-sec {
-      padding: 18px 0 64px;
-    }
-    .sec-head {
-      margin-bottom: 42px;
-    }
+    /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» ===== */
+    .portfolio-sec { padding: 18px 0 64px; }
+    .sec-head { margin-bottom: 42px; }
     .sec-kicker {
       display: inline-flex;
       align-items: center;
@@ -551,11 +469,7 @@
       text-transform: uppercase;
       margin-bottom: 10px;
     }
-    .sec-head p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 560px;
-    }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 560px; }
 
     .portfolio-grid {
       display: grid;
@@ -563,7 +477,6 @@
       gap: 34px 28px;
       align-items: start;
     }
-
     .reel-card {
       position: relative;
       background: var(--card-bg);
@@ -580,29 +493,17 @@
         border-color 0.28s ease,
         box-shadow 0.32s ease;
     }
-    .reel-card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* «Раскиданный» журнальный эффект на больших экранах */
+    .reel-card.visible { opacity: 1; transform: translateY(0) scale(1); }
     @media (min-width: 960px) {
-      .reel-card.visible:nth-child(3n+1) {
-        transform: rotate(-1.6deg) translateY(0px);
-      }
-      .reel-card.visible:nth-child(3n+2) {
-        transform: rotate(0.9deg) translateY(34px);
-      }
-      .reel-card.visible:nth-child(3n+3) {
-        transform: rotate(1.6deg) translateY(-10px);
-      }
+      .reel-card.visible:nth-child(3n+1) { transform: rotate(-1.6deg) translateY(0px); }
+      .reel-card.visible:nth-child(3n+2) { transform: rotate(0.9deg) translateY(34px); }
+      .reel-card.visible:nth-child(3n+3) { transform: rotate(1.6deg) translateY(-10px); }
       .reel-card.visible:hover,
       .reel-card.visible.is-playing {
         transform: rotate(0deg) translateY(-6px) scale(1.015);
         transition-delay: 0ms;
       }
     }
-
     .reel-card:hover {
       border-color: rgba(125, 211, 252, 0.55);
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), 0 0 28px rgba(56, 189, 248, 0.16);
@@ -641,9 +542,7 @@
       object-fit: cover;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reel-card:hover .reel-poster {
-      transform: scale(1.045);
-    }
+    .reel-card:hover .reel-poster { transform: scale(1.045); }
     .reel-vignette {
       position: absolute;
       inset: 0;
@@ -673,7 +572,6 @@
       box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
     }
 
-    /* Кастомная красная кнопка Play */
     .play-btn {
       position: relative;
       z-index: 3;
@@ -688,9 +586,7 @@
       box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.22), 0 12px 28px rgba(0, 0, 0, 0.5);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .play-btn svg {
-      width: 26px; height: 26px; fill: currentColor; margin-left: 3px;
-    }
+    .play-btn svg { width: 26px; height: 26px; fill: currentColor; margin-left: 3px; }
     .reel-cover:hover .play-btn,
     .deck-card.pos-0:hover .play-btn {
       transform: scale(1.1);
@@ -715,30 +611,199 @@
     }
     .reel-card.is-playing .reel-cover { display: none; }
     .reel-card.is-playing .reel-player-slot { display: block; }
-    .reel-player-slot iframe,
-    .reel-player-slot video {
+    .reel-player-slot iframe {
       width: 100%; height: 100%; border: 0; display: block; background: #000;
     }
 
-    .reel-meta {
-      padding: 14px 6px 4px;
+    /* ===== КАСТОМНЫЙ TELEGRAM-ПЛЕЕР ===== */
+    .tg-player {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .reel-meta-top {
+    .tg-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+      cursor: pointer;
+    }
+    .tg-spinner {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 42px; height: 42px;
+      margin: -21px 0 0 -21px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #fff;
+      animation: tgSpin 0.75s linear infinite;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 4;
+    }
+    .tg-player.is-loading .tg-spinner { opacity: 1; }
+    @keyframes tgSpin { to { transform: rotate(360deg); } }
+
+    .tg-center-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 3;
+    }
+    .tg-center-btn svg { width: 26px; height: 26px; fill: currentColor; }
+    .tg-player.is-paused .tg-center-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .tg-player.is-flash .tg-center-btn {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .tg-player.is-loading .tg-center-btn { opacity: 0; }
+
+    .tg-controls {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.84) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 5;
+    }
+    .tg-player.hide-ui .tg-controls {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .tg-progress-wrap {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .tg-progress-track {
+      position: relative;
+      width: 100%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      overflow: visible;
+      transition: height 0.14s ease;
+    }
+    .tg-progress-wrap:hover .tg-progress-track,
+    .tg-progress-wrap.dragging .tg-progress-track { height: 5.5px; }
+    .tg-progress-buf {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+    .tg-progress-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: #fff;
+    }
+    .tg-progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: transform 0.14s ease;
+    }
+    .tg-progress-wrap:hover .tg-progress-thumb,
+    .tg-progress-wrap.dragging .tg-progress-thumb {
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .tg-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .reel-title {
-      font-size: 17px;
-      font-weight: 800;
+    .tg-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tg-btn {
+      border: none;
+      background: transparent;
       color: #fff;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+      padding: 0;
     }
-    .reel-sub {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
+    .tg-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .tg-btn:active { transform: scale(0.92); }
+    .tg-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .tg-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
     }
+    .tg-speed {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .tg-speed:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .reel-meta { padding: 14px 6px 4px; }
+    .reel-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .reel-title { font-size: 17px; font-weight: 800; color: #fff; }
+    .reel-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
     .modal-expand-btn {
       flex-shrink: 0;
       width: 30px; height: 30px;
@@ -750,10 +815,7 @@
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .modal-expand-btn:hover {
-      border-color: var(--crimson);
-      background: rgba(244, 63, 94, 0.2);
-    }
+    .modal-expand-btn:hover { border-color: var(--crimson); background: rgba(244, 63, 94, 0.2); }
 
     /* ===== ФИНАЛЬНЫЙ БЛОК И ПОДПИСЬ ===== */
     .cta-footer {
@@ -772,12 +834,7 @@
       margin-bottom: 10px;
     }
     .cta-footer h3 span { color: var(--crimson); }
-    .cta-footer p {
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 22px;
-      font-size: 15px;
-    }
+    .cta-footer p { color: var(--muted); max-width: 480px; margin: 0 auto 22px; font-size: 15px; }
 
     .made-by {
       margin: 28px auto 76px;
@@ -794,18 +851,14 @@
       font-weight: 700;
       letter-spacing: 0.03em;
     }
-    .made-by-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 12px var(--crimson);
-    }
+    .made-by-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); }
 
     /* ===== МОДАЛЬНОЕ ОКНО ПРОСМОТРА ===== */
     .video-modal {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(3, 7, 18, 0.88);
+      background: rgba(3, 7, 18, 0.9);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -825,10 +878,7 @@
       border: 1.5px solid rgba(244, 63, 94, 0.55);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
-    .modal-box iframe,
-    .modal-box video {
-      width: 100%; height: 100%; border: 0; display: block;
-    }
+    .modal-box iframe { width: 100%; height: 100%; border: 0; display: block; }
     .modal-close {
       position: fixed;
       top: 18px; right: 18px;
@@ -851,7 +901,7 @@
     }
     .snowdrifts svg { width: 100%; height: 100%; display: block; }
 
-    /* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ (БЕЗ ТОРМОЗОВ) ===== */
+    /* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
     @media (max-width: 959px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 34px; }
       .hero-bio { margin-left: auto; margin-right: auto; }
@@ -891,7 +941,7 @@
   </div>
 
   <div class="scroll-progress" id="scrollProgress"></div>
-  
+  <div class="avatar-backdrop" style="background-image:url('https://drive.google.com/thumbnail?id=15yNA734bWPQhmcwTFOnAuaBmriNIXw0F&amp;sz=w1600')" aria-hidden="true"></div>
 
   <div class="aurora-bg" aria-hidden="true">
     <div class="aurora-glow aurora-a"></div>
@@ -971,7 +1021,7 @@
 
         <div class="portfolio-grid">
           <article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp/preview" data-direct="false" data-title="Динамичный монтаж">
+         data-embed="videos/1.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&amp;sz=w1000" data-title="Динамичный монтаж">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Динамичный монтаж">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&amp;sz=w1000" alt="Динамичный монтаж" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -994,7 +1044,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 90ms"
-         data-embed="https://drive.google.com/file/d/1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT/preview" data-direct="false" data-title="Рилс 02">
+         data-embed="videos/2.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&amp;sz=w1000" data-title="Рилс 02">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 02">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&amp;sz=w1000" alt="Рилс 02" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1017,7 +1067,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 180ms"
-         data-embed="https://drive.google.com/file/d/1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ/preview" data-direct="false" data-title="Рилс 03">
+         data-embed="videos/3.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&amp;sz=w1000" data-title="Рилс 03">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 03">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&amp;sz=w1000" alt="Рилс 03" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1040,7 +1090,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1nq9k97OPf8LjA524OhV2KUL7wO063iDx/preview" data-direct="false" data-title="Рататуй">
+         data-embed="videos/4.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&amp;sz=w1000" data-title="Рататуй">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рататуй">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&amp;sz=w1000" alt="Рататуй" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1063,7 +1113,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 90ms"
-         data-embed="https://drive.google.com/file/d/14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d/preview" data-direct="false" data-title="Рилс 05">
+         data-embed="videos/5.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&amp;sz=w1000" data-title="Рилс 05">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 05">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&amp;sz=w1000" alt="Рилс 05" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1086,7 +1136,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 180ms"
-         data-embed="https://drive.google.com/file/d/19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS/preview" data-direct="false" data-title="Рилс 06">
+         data-embed="videos/6.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&amp;sz=w1000" data-title="Рилс 06">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 06">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&amp;sz=w1000" alt="Рилс 06" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1109,7 +1159,7 @@
   </div>
 </article>
 <article class="reel-card reveal" style="--delay: 0ms"
-         data-embed="https://drive.google.com/file/d/1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL/preview" data-direct="false" data-title="Рилс 07">
+         data-embed="videos/7.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&amp;sz=w1000" data-title="Рилс 07">
   <div class="reel-media is-vertical">
     <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 07">
       <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&amp;sz=w1000" alt="Рилс 07" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -1174,7 +1224,13 @@
   </div>
 
   <script>
-    const REELS_DATA = [{"num":"01","title":"Динамичный монтаж","tag":"Топ-стиль","embed":"https://drive.google.com/file/d/1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp/preview","poster":"https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&sz=w1000","direct":false},{"num":"02","title":"Рилс 02","tag":"Reels","embed":"https://drive.google.com/file/d/1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT/preview","poster":"https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&sz=w1000","direct":false},{"num":"03","title":"Рилс 03","tag":"Reels","embed":"https://drive.google.com/file/d/1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ/preview","poster":"https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&sz=w1000","direct":false},{"num":"04","title":"Рататуй","tag":"Креатив","embed":"https://drive.google.com/file/d/1nq9k97OPf8LjA524OhV2KUL7wO063iDx/preview","poster":"https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&sz=w1000","direct":false},{"num":"05","title":"Рилс 05","tag":"Reels","embed":"https://drive.google.com/file/d/14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d/preview","poster":"https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&sz=w1000","direct":false},{"num":"06","title":"Рилс 06","tag":"Портфолио","embed":"https://drive.google.com/file/d/19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS/preview","poster":"https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&sz=w1000","direct":false},{"num":"07","title":"Рилс 07","tag":"Портфолио","embed":"https://drive.google.com/file/d/1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL/preview","poster":"https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&sz=w1000","direct":false}];
+    const REELS_DATA = [{"num":"01","title":"Динамичный монтаж","tag":"Топ-стиль","embed":"videos/1.mp4","poster":"https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&sz=w1000","direct":true},{"num":"02","title":"Рилс 02","tag":"Reels","embed":"videos/2.mp4","poster":"https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&sz=w1000","direct":true},{"num":"03","title":"Рилс 03","tag":"Reels","embed":"videos/3.mp4","poster":"https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&sz=w1000","direct":true},{"num":"04","title":"Рататуй","tag":"Креатив","embed":"videos/4.mp4","poster":"https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&sz=w1000","direct":true},{"num":"05","title":"Рилс 05","tag":"Reels","embed":"videos/5.mp4","poster":"https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&sz=w1000","direct":true},{"num":"06","title":"Рилс 06","tag":"Портфолио","embed":"videos/6.mp4","poster":"https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&sz=w1000","direct":true},{"num":"07","title":"Рилс 07","tag":"Портфолио","embed":"videos/7.mp4","poster":"https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&sz=w1000","direct":true}];
+
+    // Глобальный флаг паузы снега во время просмотра видео (убирает лаги на телефонах)
+    let snowPausedForVideo = false;
+    function setSnowPausedForVideo(paused) {
+      snowPausedForVideo = !!paused;
+    }
 
     // 1. Быстрый прелоадер (0 -> 100%)
     (function runPreloader() {
@@ -1215,16 +1271,230 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 4. Воспроизведение по клику (один активный плеер, чтобы не тормозил телефон)
-    function createPlayerNode(embed, direct) {
-      if (direct) {
-        const v = document.createElement('video');
-        v.src = embed;
-        v.controls = true;
-        v.autoplay = true;
-        v.playsInline = true;
-        return v;
+    // 4. TELEGRAM-ПЛЕЕР ДЛЯ .MP4 + FALLBACK IFRAME
+    const SVG_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
+    const SVG_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+    const SVG_VOL_ON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+    const SVG_VOL_OFF = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+    const SVG_FS = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function createTelegramPlayer(src, posterUrl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'tg-player is-loading';
+
+      const v = document.createElement('video');
+      v.src = src;
+      if (posterUrl) v.poster = posterUrl;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.preload = 'auto';
+
+      const spinner = document.createElement('div');
+      spinner.className = 'tg-spinner';
+
+      const centerBtn = document.createElement('button');
+      centerBtn.type = 'button';
+      centerBtn.className = 'tg-center-btn';
+      centerBtn.setAttribute('aria-label', 'Пауза / Воспроизвести');
+      centerBtn.innerHTML = SVG_PLAY;
+
+      const controls = document.createElement('div');
+      controls.className = 'tg-controls';
+      controls.innerHTML =
+        '<div class="tg-progress-wrap">' +
+        '  <div class="tg-progress-track">' +
+        '    <div class="tg-progress-buf"></div>' +
+        '    <div class="tg-progress-fill"></div>' +
+        '    <div class="tg-progress-thumb"></div>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="tg-row">' +
+        '  <div class="tg-group">' +
+        '    <button type="button" class="tg-btn tg-play" aria-label="Пауза">' + SVG_PAUSE + '</button>' +
+        '    <span class="tg-time">0:00 / 0:00</span>' +
+        '  </div>' +
+        '  <div class="tg-group">' +
+        '    <button type="button" class="tg-speed" title="Скорость">1x</button>' +
+        '    <button type="button" class="tg-btn tg-mute" aria-label="Звук">' + SVG_VOL_ON + '</button>' +
+        '    <button type="button" class="tg-btn tg-fs" aria-label="На весь экран">' + SVG_FS + '</button>' +
+        '  </div>' +
+        '</div>';
+
+      wrap.appendChild(v);
+      wrap.appendChild(spinner);
+      wrap.appendChild(centerBtn);
+      wrap.appendChild(controls);
+
+      const progWrap = controls.querySelector('.tg-progress-wrap');
+      const progBuf = controls.querySelector('.tg-progress-buf');
+      const progFill = controls.querySelector('.tg-progress-fill');
+      const progThumb = controls.querySelector('.tg-progress-thumb');
+      const playBtn = controls.querySelector('.tg-play');
+      const timeEl = controls.querySelector('.tg-time');
+      const speedBtn = controls.querySelector('.tg-speed');
+      const muteBtn = controls.querySelector('.tg-mute');
+      const fsBtn = controls.querySelector('.tg-fs');
+
+      const speeds = [1, 1.5, 2];
+      let speedIdx = 0;
+      let hideTimer = null;
+      let flashTimer = null;
+      let dragging = false;
+
+      function scheduleHide() {
+        clearTimeout(hideTimer);
+        wrap.classList.remove('hide-ui');
+        if (!v.paused && !dragging) {
+          hideTimer = setTimeout(() => wrap.classList.add('hide-ui'), 2200);
+        }
       }
+
+      function flashCenter(iconSvg) {
+        clearTimeout(flashTimer);
+        centerBtn.innerHTML = iconSvg;
+        wrap.classList.add('is-flash');
+        flashTimer = setTimeout(() => wrap.classList.remove('is-flash'), 340);
+      }
+
+      function syncPlayState() {
+        if (v.paused) {
+          wrap.classList.add('is-paused');
+          wrap.classList.remove('hide-ui');
+          playBtn.innerHTML = SVG_PLAY;
+          centerBtn.innerHTML = SVG_PLAY;
+          clearTimeout(hideTimer);
+          setSnowPausedForVideo(false);
+        } else {
+          wrap.classList.remove('is-paused');
+          playBtn.innerHTML = SVG_PAUSE;
+          setSnowPausedForVideo(true);
+          scheduleHide();
+        }
+      }
+
+      function togglePlay() {
+        if (v.paused) {
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => {});
+          flashCenter(SVG_PLAY);
+        } else {
+          v.pause();
+          flashCenter(SVG_PAUSE);
+        }
+      }
+
+      function updateProgressUi() {
+        const dur = v.duration || 0;
+        const cur = v.currentTime || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        progFill.style.width = pct + '%';
+        progThumb.style.left = pct + '%';
+        timeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+        if (dur > 0 && v.buffered && v.buffered.length > 0) {
+          const end = v.buffered.end(v.buffered.length - 1);
+          progBuf.style.width = Math.min(100, (end / dur) * 100) + '%';
+        }
+      }
+
+      function seekByClientX(clientX) {
+        const rect = progWrap.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+        if (v.duration && isFinite(v.duration)) {
+          v.currentTime = ratio * v.duration;
+          updateProgressUi();
+        }
+      }
+
+      v.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      controls.addEventListener('click', (e) => { e.stopPropagation(); scheduleHide(); });
+
+      wrap.addEventListener('pointermove', () => {
+        if (!v.paused) scheduleHide();
+      }, { passive: true });
+
+      progWrap.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        dragging = true;
+        progWrap.classList.add('dragging');
+        if (progWrap.setPointerCapture) progWrap.setPointerCapture(e.pointerId);
+        seekByClientX(e.clientX);
+        scheduleHide();
+      });
+      progWrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        e.stopPropagation();
+        seekByClientX(e.clientX);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        e.stopPropagation();
+        dragging = false;
+        progWrap.classList.remove('dragging');
+        scheduleHide();
+      }
+      progWrap.addEventListener('pointerup', endDrag);
+      progWrap.addEventListener('pointercancel', endDrag);
+
+      speedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speedIdx = (speedIdx + 1) % speeds.length;
+        v.playbackRate = speeds[speedIdx];
+        speedBtn.textContent = speeds[speedIdx] + 'x';
+        scheduleHide();
+      });
+
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        muteBtn.innerHTML = v.muted ? SVG_VOL_OFF : SVG_VOL_ON;
+        scheduleHide();
+      });
+
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (wrap.requestFullscreen) {
+          wrap.requestFullscreen().catch(() => {});
+        } else if (v.webkitEnterFullscreen) {
+          v.webkitEnterFullscreen();
+        }
+      });
+
+      v.addEventListener('waiting', () => wrap.classList.add('is-loading'));
+      v.addEventListener('canplay', () => wrap.classList.remove('is-loading'));
+      v.addEventListener('playing', () => { wrap.classList.remove('is-loading'); syncPlayState(); });
+      v.addEventListener('pause', syncPlayState);
+      v.addEventListener('ended', () => { v.currentTime = 0; syncPlayState(); });
+      v.addEventListener('loadedmetadata', updateProgressUi);
+      v.addEventListener('timeupdate', () => { if (!dragging) updateProgressUi(); });
+      v.addEventListener('progress', updateProgressUi);
+
+      const playPromise = v.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          wrap.classList.remove('is-loading');
+          syncPlayState();
+        });
+      }
+      return wrap;
+    }
+
+    function createPlayerNode(embed, direct, posterUrl) {
+      if (direct) {
+        return createTelegramPlayer(embed, posterUrl);
+      }
+      setSnowPausedForVideo(true);
       const ifr = document.createElement('iframe');
       ifr.src = embed;
       ifr.allow = 'autoplay; fullscreen; picture-in-picture';
@@ -1237,8 +1507,13 @@
       if (!activeCard) return;
       activeCard.classList.remove('is-playing');
       const slot = activeCard.querySelector('.reel-player-slot');
-      if (slot) slot.innerHTML = '';
+      if (slot) {
+        const vid = slot.querySelector('video');
+        if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch(e) {} }
+        slot.innerHTML = '';
+      }
       activeCard = null;
+      setSnowPausedForVideo(false);
     }
 
     function playInlineCard(card) {
@@ -1246,28 +1521,31 @@
       stopInlineVideo();
       const embed = card.dataset.embed;
       const direct = card.dataset.direct === 'true';
+      const posterUrl = card.dataset.poster || '';
       const slot = card.querySelector('.reel-player-slot');
       if (!embed || !slot) return;
       slot.innerHTML = '';
-      slot.appendChild(createPlayerNode(embed, direct));
+      slot.appendChild(createPlayerNode(embed, direct, posterUrl));
       card.classList.add('is-playing');
       activeCard = card;
     }
 
-    // Модальный просмотр (для Hero-стопки и кнопки ⤢)
     const modal = document.getElementById('videoModal');
     const modalBox = document.getElementById('modalBox');
-    function openVideoModal(embed, direct) {
+    function openVideoModal(embed, direct, posterUrl) {
       stopInlineVideo();
       modalBox.innerHTML = '';
-      modalBox.appendChild(createPlayerNode(embed, direct));
+      modalBox.appendChild(createPlayerNode(embed, direct, posterUrl || ''));
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
     }
     function closeVideoModal() {
+      const vid = modalBox.querySelector('video');
+      if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch(e) {} }
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
       modalBox.innerHTML = '';
+      setSnowPausedForVideo(false);
     }
     document.getElementById('modalClose').addEventListener('click', closeVideoModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
@@ -1284,7 +1562,7 @@
       }
       if (expandBtn) {
         expandBtn.addEventListener('click', () => {
-          openVideoModal(card.dataset.embed, card.dataset.direct === 'true');
+          openVideoModal(card.dataset.embed, card.dataset.direct === 'true', card.dataset.poster || '');
         });
       }
     });
@@ -1313,7 +1591,7 @@
           `</div>` +
           `<div class="deck-card-label">${item.title}</div>`;
         el.addEventListener('click', () => {
-          if (i === idx) openVideoModal(item.embed, item.direct);
+          if (i === idx) openVideoModal(item.embed, item.direct, item.poster);
           else { idx = i; render(); }
         });
         stage.appendChild(el);
@@ -1348,7 +1626,7 @@
       render();
     })();
 
-    // 6. Верхняя зимняя гирлянда (лёд + красный акцент)
+    // 6. Верхняя зимняя гирлянда
     function buildGarland() {
       const svg = document.getElementById('garlandSvg');
       const w = Math.max(window.innerWidth, 320);
@@ -1379,7 +1657,7 @@
     buildGarland();
     window.addEventListener('resize', buildGarland);
 
-    // 7. БЫСТРЫЙ ИНТЕРАКТИВНЫЙ СНЕГ (можно разгонять мышкой / пальцем + салют по клику)
+    // 7. Интерактивный снег (автопауза при воспроизведении видео)
     (function initInteractiveSnow() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
@@ -1449,7 +1727,7 @@
       }
 
       function spawnBurst(bx, by) {
-        if (!enabled) return;
+        if (!enabled || snowPausedForVideo) return;
         for (let i = 0; i < 16; i++) {
           const ang = Math.random() * Math.PI * 2;
           const spd = 70 + Math.random() * 180;
@@ -1469,7 +1747,7 @@
         w = window.innerWidth; h = window.innerHeight;
         canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const targetCount = w < 640 ? 54 : 115;
+        const targetCount = w < 640 ? 48 : 115;
         while (flakes.length < targetCount) flakes.push(makeFlake(true, flakes.length % 3));
         if (flakes.length > targetCount) flakes.length = targetCount;
       }
@@ -1489,14 +1767,14 @@
       }, { passive: true });
       window.addEventListener('pointerdown', (e) => {
         updatePointer(e.clientX, e.clientY);
-        if (!e.target.closest('a, button, .reel-card, .deck-card, .video-modal')) {
+        if (!e.target.closest('a, button, .reel-card, .deck-card, .video-modal, .tg-player')) {
           spawnBurst(e.clientX, e.clientY);
         }
       }, { passive: true });
 
       function frame(now) {
         requestAnimationFrame(frame);
-        if (!enabled || document.hidden) { lastTime = now; return; }
+        if (!enabled || snowPausedForVideo || document.hidden) { lastTime = now; return; }
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now; elapsed += dt;
 
