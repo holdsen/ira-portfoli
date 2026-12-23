@@ -381,6 +381,19 @@ footer a:hover{border-bottom-color:var(--yellow)}
 .progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;pointer-events:none}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet-d),var(--violet),var(--yellow));box-shadow:0 0 12px rgba(178,75,255,.8);transition:width .08s linear}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+
+/* скрытие сторонней плашки хостинга */
+a[href*="netlify" i],
+[id*="netlify" i],
+[class*="netlify" i],
+iframe[src*="netlify" i]{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  width:0!important;
+  height:0!important;
+}
 </style>
 </head>
 <body>
@@ -958,6 +971,59 @@ footer a:hover{border-bottom-color:var(--yellow)}
     if(!('IntersectionObserver' in window))return;
     var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.5});
     nums.forEach(function(el){io.observe(el);});
+  })();
+
+  /* ---- скрытие сторонней плашки Netlify ---- */
+  (function hideInjectedBadge(){
+    var ownSelector='#pre, .progress, #dot, .grain, #hdr, section, .band, footer, #sticky, #lb';
+    function conceal(el){
+      if(!el||el.nodeType!==1)return;
+      el.style.setProperty('display','none','important');
+      el.style.setProperty('visibility','hidden','important');
+      el.style.setProperty('opacity','0','important');
+      el.style.setProperty('pointer-events','none','important');
+      el.style.setProperty('width','0','important');
+      el.style.setProperty('height','0','important');
+    }
+    function looksLikeNetlify(el){
+      var tag=(el.tagName||'').toLowerCase();
+      var id=(el.id||'').toLowerCase();
+      var cls=(typeof el.className==='string'?el.className:'').toLowerCase();
+      var href=((el.getAttribute&&(el.getAttribute('href')||''))||'').toLowerCase();
+      var src=((el.getAttribute&&(el.getAttribute('src')||''))||'').toLowerCase();
+      if(tag.indexOf('netlify')!==-1||id.indexOf('netlify')!==-1||cls.indexOf('netlify')!==-1||href.indexOf('netlify')!==-1||src.indexOf('netlify')!==-1)return true;
+      var txt=(el.textContent||'').toLowerCase();
+      if(txt.indexOf('powered by netlify')!==-1)return true;
+      if(el.shadowRoot&&(el.shadowRoot.textContent||'').toLowerCase().indexOf('netlify')!==-1)return true;
+      return false;
+    }
+    function sweep(){
+      document.querySelectorAll('a[href*="netlify" i], [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify" i]').forEach(function(el){
+        if(!el.closest(ownSelector))conceal(el);
+      });
+      [document.body,document.documentElement].forEach(function(root){
+        if(!root)return;
+        Array.prototype.slice.call(root.children).forEach(function(el){
+          var tag=el.tagName;
+          if(tag==='HEAD'||tag==='BODY'||tag==='SCRIPT'||tag==='STYLE'||tag==='LINK')return;
+          if(el.matches&&el.matches(ownSelector))return;
+          var st=window.getComputedStyle(el);
+          var isClosedShadowHost=el.children.length===0&&(el.textContent||'').trim()===''&&!el.shadowRoot;
+          if(looksLikeNetlify(el)||st.position==='fixed'||tag.indexOf('-')!==-1||isClosedShadowHost){
+            conceal(el);
+          }
+        });
+      });
+    }
+    sweep();
+    document.addEventListener('DOMContentLoaded',sweep);
+    window.addEventListener('load',sweep);
+    setTimeout(sweep,400);
+    setTimeout(sweep,1500);
+    setTimeout(sweep,3500);
+    if(window.MutationObserver){
+      new MutationObserver(sweep).observe(document.documentElement,{childList:true,subtree:true});
+    }
   })();
 
   var hdr=document.getElementById('hdr'),sticky=document.getElementById('sticky'),start=document.getElementById('start'),progBar=document.getElementById('progBar');
