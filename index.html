@@ -20,6 +20,8 @@
       --crimson: #f43f5e;
       --crimson-dark: #e11d48;
       --crimson-glow: rgba(244, 63, 94, 0.42);
+      --gold: #facc15;
+      --gold-soft: #fde047;
       --text: #f8fafc;
       --muted: #9eb5d4;
     }
@@ -161,8 +163,9 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 3;
+      z-index: 45;
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .garland-wrap {
@@ -448,7 +451,7 @@
     @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
     /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» ===== */
-    .portfolio-sec { padding: 18px 0 64px; }
+    .portfolio-sec { padding: 18px 0 54px; }
     .sec-head { margin-bottom: 42px; }
     .sec-kicker {
       display: inline-flex;
@@ -541,6 +544,7 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
     .reel-card:hover .reel-poster { transform: scale(1.045); }
     .reel-vignette {
@@ -750,17 +754,8 @@
       transform: translate(-50%, -50%) scale(1.15);
     }
 
-    .tg-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tg-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .tg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tg-group { display: flex; align-items: center; gap: 6px; }
     .tg-btn {
       border: none;
       background: transparent;
@@ -817,9 +812,243 @@
     }
     .modal-expand-btn:hover { border-color: var(--crimson); background: rgba(244, 63, 94, 0.2); }
 
+    /* ===== ОТДЕЛЬНЫЙ БЛОК «КЕЙСЫ» (1-В-1 КАК НА 2-М СКРИНЕ) ===== */
+    .cases-sec {
+      padding: 58px 0 64px;
+      position: relative;
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px 30px;
+      align-items: start;
+    }
+    .case-col {
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+    }
+    .case-col.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (min-width: 960px) {
+      .case-col:nth-child(1) { margin-top: 22px; }
+      .case-col:nth-child(2) { margin-top: 62px; }
+      .case-col:nth-child(3) { margin-top: 0; }
+    }
+    .case-video-frame {
+      width: 100%;
+      padding: 6px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(168, 85, 247, 0.45), rgba(88, 28, 135, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52), 0 0 34px rgba(139, 92, 246, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .case-video-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(192, 132, 252, 0.7);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.6), 0 0 42px rgba(168, 85, 247, 0.28);
+    }
+    .case-video-inner {
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #06040d;
+    }
+    .case-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #06040d;
+    }
+    .case-body {
+      padding: 22px 4px 0;
+    }
+    .case-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .case-role {
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(186, 198, 224, 0.65);
+    }
+    .case-bullets {
+      list-style: none;
+      margin: 15px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .case-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: rgba(236, 240, 252, 0.88);
+    }
+    .case-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #a855f7;
+      font-weight: 700;
+    }
+    .case-metric-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.36);
+      margin-bottom: 14px;
+    }
+    .case-metric-pill strong {
+      font-family: "Unbounded", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+    .case-metric-pill span {
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.85);
+    }
+    .case-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .case-screens-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+    .case-screens-btn:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+    .case-handle-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #c4b5fd;
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+    .case-handle-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Модальное окно скринов */
+    .screens-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(4, 7, 18, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .screens-modal.open { display: flex; }
+    .screens-box {
+      width: min(560px, 94vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: #0d1730;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    }
+    .screens-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .screens-head h4 { font-size: 17px; font-weight: 800; color: #fff; }
+    .screens-head p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .screens-close {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .screens-content img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+    .screens-fallback {
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px dashed rgba(250, 204, 21, 0.35);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .screens-fallback a {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Плавающая жёлтая кнопка «Бесплатный разбор» как на 2-м скрине */
+    .floating-cta {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      text-decoration: none;
+      background: var(--gold);
+      color: #110c1c;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(250, 204, 21, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .floating-cta:hover {
+      transform: translateY(-2px);
+      background: var(--gold-soft);
+      box-shadow: 0 16px 36px rgba(250, 204, 21, 0.48);
+    }
+
     /* ===== ФИНАЛЬНЫЙ БЛОК И ПОДПИСЬ ===== */
     .cta-footer {
-      margin: 44px auto 0;
+      margin: 32px auto 0;
       padding: 38px 24px;
       text-align: center;
       border-radius: 28px;
@@ -907,6 +1136,7 @@
       .hero-bio { margin-left: auto; margin-right: auto; }
       .hero-buttons { justify-content: center; }
       .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .cases-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; gap: 42px; }
     }
     @media (max-width: 640px) {
       .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5, 11, 24, 0.94); }
@@ -916,6 +1146,7 @@
       .deck-stage { width: 230px; height: 375px; }
       .portfolio-grid { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; gap: 24px; }
       .reel-card { padding: 12px; }
+      .floating-cta { right: 14px; bottom: 14px; padding: 11px 16px; font-size: 13px; }
     }
 
     /* Скрытие сторонней плашки хостинга */
@@ -963,6 +1194,7 @@
       </a>
       <nav class="nav-actions">
         <a class="nav-link" href="#portfolio">Портфолио</a>
+        <a class="nav-link" href="#cases">Кейсы</a>
         <button class="snow-btn" id="snowToggle" type="button" title="Включить или выключить снег">❄️ <span>Снег</span></button>
         <a class="nav-cta" href="https://t.me/irabeverly" target="_blank" rel="noopener">Написать</a>
       </nav>
@@ -982,15 +1214,15 @@
             <span class="accent-red">ДОСМАТРИВАЮТ</span><br>
             <span>ДО КОНЦА.</span>
           </h1>
-          <p class="hero-bio">Свежий монтаж, динамика и подача под вашу нишу. Нажмите на любой ролик — он откроется сразу со звуком, а снег на фоне можно разгонять мышкой или пальцем.</p>
+          <p class="hero-bio">Свежий монтаж, динамика и подача под вашу нишу. Нажмите на любой ролик — он откроется сразу со звуком, а снежинки на фоне можно хватать на нить и кидать друг в друга.</p>
           <div class="hero-buttons">
             <a class="btn-primary" href="https://t.me/irabeverly" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
               <span>Написать в Telegram</span>
             </a>
-            <a class="btn-secondary" href="#portfolio">Смотреть портфолио ↓</a>
+            <a class="btn-secondary" href="#cases">Смотреть кейсы ↓</a>
           </div>
-          <div class="snow-hint">❄️ Совет: проведите мышкой или пальцем по фону, чтобы раскидать снег</div>
+          <div class="snow-hint">❄️ Совет: зажмите снежинку на фоне — она привяжется нитью, и её можно кинуть в другие снежки</div>
         </div>
 
         <div class="deck-wrap">
@@ -1183,6 +1415,83 @@
 </article>
 
         </div>
+      </div>
+    </section>
+
+    <section class="cases-sec" id="cases">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker" style="color: var(--gold);">● Реальные результаты (3)</div>
+          <h2>Кейсы клиентов</h2>
+          <p>Ролики, охваты и живые заявки, которые приходят с системной подачи в Reels.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-col reveal" style="--delay: 0ms">
+  <div class="case-video-frame">
+    <div class="case-video-inner">
+      <video class="case-video" src="videos/case2.mp4#t=0.5" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div class="case-body">
+    <h3 class="case-name">Александр Долгов</h3>
+    <div class="case-role">РИЭЛТОР · УЛЬЯНОВСК</div>
+    <ul class="case-bullets"><li>Первый же рилс — 18 тыс. просмотров, 100 репостов и 30+ комментариев</li><li>Сейчас ролики стабильно набирают 50 тыс.+</li><li>С блога стабильно приходят заявки</li></ul>
+    <div class="case-metric-pill">
+      <strong>50K+</strong>
+      <span>просмотров стабильно</span>
+    </div>
+    <div class="case-links">
+      <button type="button" class="case-screens-btn"
+              data-name="Александр Долгов" data-role="РИЭЛТОР · УЛЬЯНОВСК" data-handle="@alexandr_p24" data-screen="img/screens-1.jpg">Скрины ↗</button>
+      <a class="case-handle-link" href="https://instagram.com/alexandr_p24" target="_blank" rel="noopener">@alexandr_p24</a>
+    </div>
+  </div>
+</article>
+<article class="case-col reveal" style="--delay: 100ms">
+  <div class="case-video-frame">
+    <div class="case-video-inner">
+      <video class="case-video" src="videos/case1.mp4#t=0.5" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div class="case-body">
+    <h3 class="case-name">Максим Янцен</h3>
+    <div class="case-role">БРОКЕР · МОСКВА</div>
+    <ul class="case-bullets"><li>Экспертные рилсы про покупку квартиры в Москве без переплат</li><li>4 тыс. просмотров уже на втором ролике</li><li>Улучшаем формат и докручиваем подачу</li></ul>
+    <div class="case-metric-pill">
+      <strong>4K</strong>
+      <span>просмотров на 2-м ролике</span>
+    </div>
+    <div class="case-links">
+      <button type="button" class="case-screens-btn"
+              data-name="Максим Янцен" data-role="БРОКЕР · МОСКВА" data-handle="@max.yantsen" data-screen="img/screens-2.jpg">Скрины ↗</button>
+      <a class="case-handle-link" href="https://instagram.com/max.yantsen" target="_blank" rel="noopener">@max.yantsen</a>
+    </div>
+  </div>
+</article>
+<article class="case-col reveal" style="--delay: 200ms">
+  <div class="case-video-frame">
+    <div class="case-video-inner">
+      <video class="case-video" src="videos/case3.mp4#t=0.5" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+  <div class="case-body">
+    <h3 class="case-name">Диас Искаков</h3>
+    <div class="case-role">НЕДВИЖИМОСТЬ · КАЛИНИНГРАД</div>
+    <ul class="case-bullets"><li>Позиционирование: купить квартиру осознанно, а не на эмоциях</li><li>За 5 рилсов выстроили рабочий поток заявок</li><li>Уже 2 встречи и больше 20 заявок</li></ul>
+    <div class="case-metric-pill">
+      <strong>20+</strong>
+      <span>заявок за 5 рилсов</span>
+    </div>
+    <div class="case-links">
+      <button type="button" class="case-screens-btn"
+              data-name="Диас Искаков" data-role="НЕДВИЖИМОСТЬ · КАЛИНИНГРАД" data-handle="@iskakov.di" data-screen="img/screens-3.jpg">Скрины ↗</button>
+      <a class="case-handle-link" href="https://instagram.com/iskakov.di" target="_blank" rel="noopener">@iskakov.di</a>
+    </div>
+  </div>
+</article>
+
+        </div>
 
         <div class="cta-footer reveal">
           <h3>Хотите такой же <span>монтаж</span>?</h3>
@@ -1201,9 +1510,24 @@
     </section>
   </div>
 
+  <a class="floating-cta" href="https://t.me/irabeverly" target="_blank" rel="noopener">Бесплатный разбор</a>
+
   <div class="video-modal" id="videoModal" aria-hidden="true">
     <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
     <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="screens-modal" id="screensModal" aria-hidden="true">
+    <div class="screens-box">
+      <div class="screens-head">
+        <div>
+          <h4 id="screensTitle">Скрины статистики</h4>
+          <p id="screensSub"></p>
+        </div>
+        <button type="button" class="screens-close" id="screensClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="screens-content" id="screensContent"></div>
+    </div>
   </div>
 
   <div class="snowdrifts" aria-hidden="true">
@@ -1222,9 +1546,9 @@
       <path d="M0,96 C290,56 580,118 920,76 C1160,46 1320,96 1440,80 L1440,120 L0,120 Z" fill="url(#driftFront)"/>
     </svg>
   </div>
-
   <script>
     const REELS_DATA = [{"num":"01","title":"Динамичный монтаж","tag":"Топ-стиль","embed":"videos/1.mp4","poster":"https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&sz=w1000","direct":true},{"num":"02","title":"Рилс 02","tag":"Reels","embed":"videos/2.mp4","poster":"https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&sz=w1000","direct":true},{"num":"03","title":"Рилс 03","tag":"Reels","embed":"videos/3.mp4","poster":"https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&sz=w1000","direct":true},{"num":"04","title":"Рататуй","tag":"Креатив","embed":"videos/4.mp4","poster":"https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&sz=w1000","direct":true},{"num":"05","title":"Рилс 05","tag":"Reels","embed":"videos/5.mp4","poster":"https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&sz=w1000","direct":true},{"num":"06","title":"Рилс 06","tag":"Портфолио","embed":"videos/6.mp4","poster":"https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&sz=w1000","direct":true},{"num":"07","title":"Рилс 07","tag":"Портфолио","embed":"videos/7.mp4","poster":"https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&sz=w1000","direct":true}];
+    const TG_LINK = "https://t.me/irabeverly";
 
     // Глобальный флаг паузы снега во время просмотра видео (убирает лаги на телефонах)
     let snowPausedForVideo = false;
@@ -1284,6 +1608,29 @@
       const s = Math.floor(sec % 60);
       return m + ':' + (s < 10 ? '0' : '') + s;
     }
+
+    const caseVideos = Array.from(document.querySelectorAll('.case-video'));
+    function pauseAllCaseVideos(except) {
+      caseVideos.forEach(cv => {
+        if (cv !== except && !cv.paused) cv.pause();
+      });
+    }
+
+    caseVideos.forEach(cv => {
+      cv.addEventListener('play', () => {
+        stopInlineVideo();
+        pauseAllCaseVideos(cv);
+        setSnowPausedForVideo(true);
+      });
+      cv.addEventListener('pause', () => {
+        const anyPlaying = caseVideos.some(v => !v.paused);
+        if (!anyPlaying && !activeCard) setSnowPausedForVideo(false);
+      });
+      cv.addEventListener('ended', () => {
+        const anyPlaying = caseVideos.some(v => !v.paused);
+        if (!anyPlaying && !activeCard) setSnowPausedForVideo(false);
+      });
+    });
 
     function createTelegramPlayer(src, posterUrl) {
       const wrap = document.createElement('div');
@@ -1382,6 +1729,7 @@
 
       function togglePlay() {
         if (v.paused) {
+          pauseAllCaseVideos(null);
           const pr = v.play();
           if (pr && pr.catch) pr.catch(() => {});
           flashCenter(SVG_PLAY);
@@ -1518,6 +1866,7 @@
 
     function playInlineCard(card) {
       if (activeCard === card) return;
+      pauseAllCaseVideos(null);
       stopInlineVideo();
       const embed = card.dataset.embed;
       const direct = card.dataset.direct === 'true';
@@ -1533,6 +1882,7 @@
     const modal = document.getElementById('videoModal');
     const modalBox = document.getElementById('modalBox');
     function openVideoModal(embed, direct, posterUrl) {
+      pauseAllCaseVideos(null);
       stopInlineVideo();
       modalBox.innerHTML = '';
       modalBox.appendChild(createPlayerNode(embed, direct, posterUrl || ''));
@@ -1549,7 +1899,52 @@
     }
     document.getElementById('modalClose').addEventListener('click', closeVideoModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideoModal(); });
+
+    // Модальное окно «Скрины» для кейсов
+    const screensModal = document.getElementById('screensModal');
+    const screensTitle = document.getElementById('screensTitle');
+    const screensSub = document.getElementById('screensSub');
+    const screensContent = document.getElementById('screensContent');
+
+    function closeScreensModal() {
+      screensModal.classList.remove('open');
+      screensModal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('screensClose').addEventListener('click', closeScreensModal);
+    screensModal.addEventListener('click', (e) => { if (e.target === screensModal) closeScreensModal(); });
+
+    document.querySelectorAll('.case-screens-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name || '';
+        const role = btn.dataset.role || '';
+        const handle = btn.dataset.handle || '';
+        const screenSrc = btn.dataset.screen || '';
+        screensTitle.textContent = 'Скрины — ' + name;
+        screensSub.textContent = role + (handle ? (' · ' + handle) : '');
+        screensContent.innerHTML = '';
+
+        const img = document.createElement('img');
+        img.src = screenSrc;
+        img.alt = 'Статистика ' + name;
+        img.onerror = () => {
+          screensContent.innerHTML =
+            '<div class="screens-fallback">' +
+            'Скрины статистики могу прислать лично в Telegram.<br>' +
+            '<a href="' + TG_LINK + '" target="_blank" rel="noopener">Написать в Telegram ↗</a>' +
+            '</div>';
+        };
+        screensContent.appendChild(img);
+        screensModal.classList.add('open');
+        screensModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeScreensModal();
+      }
+    });
 
     document.querySelectorAll('.reel-card').forEach(card => {
       const cover = card.querySelector('.reel-cover');
@@ -1656,17 +2051,19 @@
     }
     buildGarland();
     window.addEventListener('resize', buildGarland);
-
-    // 7. Интерактивный снег (автопауза при воспроизведении видео)
+    // 7. Интерактивный снег + плавная нить и столкновения нажатых снежков
     (function initInteractiveSnow() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
       const toggleBtn = document.getElementById('snowToggle');
+
       let enabled = true, w = 0, h = 0, dpr = 1;
-      let flakes = [], bursts = [];
+      let rectLeft = 0, rectTop = 0;
+      let flakes = [], bursts = [], snowballs = [];
+      let grabbedBall = null;
       let lastTime = performance.now(), elapsed = 0;
 
-      const ptr = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, lastMove: 0 };
+      const ptr = { x: 0, y: 0, prevX: 0, prevY: 0, vx: 0, vy: 0, down: false, id: null };
 
       function makeDotSprite() {
         const c = document.createElement('canvas');
@@ -1711,11 +2108,9 @@
         return {
           layer,
           crystal: layer === 2 && Math.random() < 0.38,
-          x: Math.random() * (w || window.innerWidth),
+          x: Math.random() * (w || document.documentElement.clientWidth),
           y: randomY ? Math.random() * (h || window.innerHeight) : -14 - Math.random() * 40,
-          vx: 0,
           vy: baseVy,
-          baseVy,
           size: layer === 0 ? (5 + Math.random() * 4) : layer === 1 ? (8 + Math.random() * 5) : (12 + Math.random() * 7),
           swayAmp: 8 + layer * 7 + Math.random() * 8,
           swaySpd: 0.7 + Math.random() * 0.9,
@@ -1726,93 +2121,403 @@
         };
       }
 
-      function spawnBurst(bx, by) {
+      function spawnBurst(bx, by, count, power) {
         if (!enabled || snowPausedForVideo) return;
-        for (let i = 0; i < 16; i++) {
+        const n = count || 12;
+        const p = power || 160;
+        for (let i = 0; i < n; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const spd = 70 + Math.random() * 180;
+          const spd = p * (0.35 + Math.random() * 0.95);
           bursts.push({
             x: bx, y: by,
             vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 30,
-            size: 6 + Math.random() * 9,
+            vy: Math.sin(ang) * spd - 35,
+            size: 5 + Math.random() * 7,
             life: 1,
-            red: Math.random() < 0.22
+            red: Math.random() < 0.18
           });
         }
       }
 
+      function createSnowball(x, y, startR) {
+        const restLen = 52;
+        const ball = {
+          x, y,
+          vx: 0, vy: 0,
+          r: startR || 7,
+          targetR: 13 + Math.random() * 3,
+          tethered: true,
+          restLen,
+          maxLen: restLen + 48,
+          idleTime: 0,
+          life: 1,
+          fading: false,
+          trail: []
+        };
+        snowballs.push(ball);
+        const freeBalls = snowballs.filter(b => !b.tethered && !b.fading);
+        if (freeBalls.length > 14) {
+          freeBalls[0].fading = true;
+        }
+        return ball;
+      }
+
+      function releaseGrabbed() {
+        if (grabbedBall) {
+          grabbedBall.tethered = false;
+          grabbedBall.idleTime = 0;
+          spawnBurst(ptr.x, ptr.y, 6, 95);
+          grabbedBall = null;
+        }
+        ptr.down = false;
+        ptr.id = null;
+        ptr.vx = 0;
+        ptr.vy = 0;
+        document.body.style.userSelect = '';
+      }
+
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-        w = window.innerWidth; h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 1 || rect.height < 1) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        rectLeft = rect.left;
+        rectTop = rect.top;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+
         const targetCount = w < 640 ? 48 : 115;
         while (flakes.length < targetCount) flakes.push(makeFlake(true, flakes.length % 3));
         if (flakes.length > targetCount) flakes.length = targetCount;
       }
 
-      function updatePointer(x, y) {
-        const now = performance.now();
-        if (ptr.active) {
-          ptr.vx = Math.max(-45, Math.min(45, (x - ptr.x) * 0.8));
-          ptr.vy = Math.max(-45, Math.min(45, (y - ptr.y) * 0.8));
-        }
-        ptr.x = x; ptr.y = y; ptr.active = true; ptr.lastMove = now;
+      function syncPointerCoords(e) {
+        ptr.x = e.clientX - rectLeft;
+        ptr.y = e.clientY - rectTop;
       }
 
-      window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
       window.addEventListener('pointerdown', (e) => {
-        updatePointer(e.clientX, e.clientY);
-        if (!e.target.closest('a, button, .reel-card, .deck-card, .video-modal, .tg-player')) {
-          spawnBurst(e.clientX, e.clientY);
+        if (!enabled || snowPausedForVideo) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('a, button, input, video, .reel-card, .case-video-frame, .deck-card, .video-modal, .screens-modal, .tg-player, .topbar, .floating-cta')) return;
+
+        const rect = canvas.getBoundingClientRect();
+        if (Math.abs(rect.width - w) > 0.5 || Math.abs(rect.height - h) > 0.5) resize();
+        else { rectLeft = rect.left; rectTop = rect.top; }
+
+        syncPointerCoords(e);
+        ptr.prevX = ptr.x;
+        ptr.prevY = ptr.y;
+        ptr.vx = 0;
+        ptr.vy = 0;
+        ptr.down = true;
+        ptr.id = e.pointerId;
+        if (e.pointerType === 'mouse') document.body.style.userSelect = 'none';
+
+        let catchBall = null, bestBallDist = 54;
+        for (const b of snowballs) {
+          const d = Math.hypot(b.x - ptr.x, b.y - ptr.y);
+          if (d < bestBallDist) { bestBallDist = d; catchBall = b; }
         }
+        if (catchBall) {
+          catchBall.tethered = true;
+          catchBall.fading = false;
+          catchBall.life = 1;
+          catchBall.idleTime = 0;
+          grabbedBall = catchBall;
+          return;
+        }
+
+        let bestIdx = -1, bestDist = 95;
+        for (let i = 0; i < flakes.length; i++) {
+          const d = Math.hypot(flakes[i].x - ptr.x, flakes[i].y - ptr.y);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        if (bestIdx >= 0) {
+          const f = flakes[bestIdx];
+          grabbedBall = createSnowball(f.x, f.y, Math.max(6, f.size * 0.55));
+          flakes[bestIdx] = makeFlake(false, f.layer);
+        } else {
+          grabbedBall = createSnowball(ptr.x, ptr.y + 42, 6);
+        }
+        spawnBurst(grabbedBall.x, grabbedBall.y, 7, 90);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!ptr.down) return;
+        if (ptr.id !== null && e.pointerId !== ptr.id) return;
+        syncPointerCoords(e);
       }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (ptr.id !== null && e.pointerId !== ptr.id) return;
+        releaseGrabbed();
+      });
+      window.addEventListener('pointercancel', releaseGrabbed);
+      window.addEventListener('blur', releaseGrabbed);
+
+      function drawTether(x1, y1, b) {
+        const x2 = b.x, y2 = b.y;
+        const dist = Math.hypot(x2 - x1, y2 - y1);
+        const stretch = Math.max(0, dist - b.restLen);
+        const tension = Math.min(1, stretch / (b.maxLen - b.restLen));
+        const sag = dist < b.restLen ? (b.restLen - dist) * 0.5 : 0;
+        const mx = (x1 + x2) * 0.5;
+        const my = (y1 + y2) * 0.5 + sag;
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(mx, my, x2, y2);
+        ctx.strokeStyle = tension > 0.45
+          ? `rgba(244, 63, 94, ${(0.28 + tension * 0.44).toFixed(2)})`
+          : `rgba(125, 211, 252, 0.36)`;
+        ctx.lineWidth = 4.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(mx, my, x2, y2);
+        ctx.strokeStyle = tension > 0.55 ? 'rgba(255, 228, 236, 0.96)' : 'rgba(224, 242, 254, 0.92)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(x1, y1, 3.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSnowball(b) {
+        if (b.trail.length > 1) {
+          ctx.save();
+          for (let i = 1; i < b.trail.length; i++) {
+            const p0 = b.trail[i - 1], p1 = b.trail[i];
+            const k = i / b.trail.length;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${(k * 0.38 * b.life).toFixed(3)})`;
+            ctx.lineWidth = b.r * 1.15 * k;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = b.life;
+        ctx.shadowColor = b.tethered ? 'rgba(125, 211, 252, 0.85)' : 'rgba(186, 230, 253, 0.5)';
+        ctx.shadowBlur = b.tethered ? 18 : 10;
+
+        const gr = ctx.createRadialGradient(
+          b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.12,
+          b.x, b.y, b.r
+        );
+        gr.addColorStop(0, '#ffffff');
+        gr.addColorStop(0.55, '#e0f2fe');
+        gr.addColorStop(1, '#7dd3fc');
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
       function frame(now) {
         requestAnimationFrame(frame);
-        if (!enabled || snowPausedForVideo || document.hidden) { lastTime = now; return; }
+
+        if (snowPausedForVideo) {
+          if (grabbedBall) releaseGrabbed();
+          if (canvas.style.opacity !== '0') canvas.style.opacity = '0';
+          lastTime = now;
+          return;
+        }
+        if (canvas.style.opacity !== '1') canvas.style.opacity = '1';
+
+        if (!enabled || document.hidden) { lastTime = now; return; }
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now; elapsed += dt;
 
-        if (now - ptr.lastMove > 140) { ptr.vx *= 0.85; ptr.vy *= 0.85; }
-        const wind = Math.sin(elapsed * 0.4) * 14 + Math.sin(elapsed * 0.9) * 5;
-        const radius = w < 640 ? 105 : 145;
-        const rSq = radius * radius;
+        if (ptr.down) {
+          const rawVx = Math.max(-1650, Math.min(1650, (ptr.x - ptr.prevX) / dt));
+          const rawVy = Math.max(-1650, Math.min(1650, (ptr.y - ptr.prevY) / dt));
+          ptr.vx = ptr.vx * 0.55 + rawVx * 0.45;
+          ptr.vy = ptr.vy * 0.55 + rawVy * 0.45;
+          ptr.prevX = ptr.x;
+          ptr.prevY = ptr.y;
+        } else {
+          ptr.vx = 0;
+          ptr.vy = 0;
+        }
 
+        const wind = Math.sin(elapsed * 0.4) * 14 + Math.sin(elapsed * 0.9) * 5;
         ctx.clearRect(0, 0, w, h);
+
+        const subSteps = 4;
+        const sdt = dt / subSteps;
+        const floorY = h - 18;
+        const MAX_SPEED = 1650;
+
+        for (let s = 0; s < subSteps; s++) {
+          for (const b of snowballs) {
+            b.r += (b.targetR - b.r) * Math.min(1, sdt * 14);
+
+            if (b.tethered) {
+              const dx = ptr.x - b.x;
+              const dy = ptr.y - b.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              let ax = 0, ay = 740;
+
+              if (dist > b.restLen) {
+                const nx = dx / dist, ny = dy / dist;
+                const stretch = dist - b.restLen;
+                const springForce = stretch * 135;
+                ax += nx * springForce;
+                ay += ny * springForce;
+
+                const rvx = b.vx - ptr.vx;
+                const rvy = b.vy - ptr.vy;
+                const rv = rvx * nx + rvy * ny;
+                ax -= nx * rv * 5.2;
+                ay -= ny * rv * 5.2;
+              }
+
+              b.vx += ax * sdt;
+              b.vy += ay * sdt;
+              const drag = Math.exp(-0.35 * sdt);
+              b.vx *= drag;
+              b.vy *= drag;
+
+              const spd = Math.hypot(b.vx, b.vy);
+              if (spd > MAX_SPEED) {
+                const k = MAX_SPEED / spd;
+                b.vx *= k; b.vy *= k;
+              }
+
+              b.x += b.vx * sdt;
+              b.y += b.vy * sdt;
+
+              const cdx = b.x - ptr.x;
+              const cdy = b.y - ptr.y;
+              const cdist = Math.hypot(cdx, cdy);
+              if (cdist > b.maxLen && cdist > 0.001) {
+                const cnx = cdx / cdist;
+                const cny = cdy / cdist;
+                b.x = ptr.x + cnx * b.maxLen;
+                b.y = ptr.y + cny * b.maxLen;
+                const relOut = (b.vx - ptr.vx) * cnx + (b.vy - ptr.vy) * cny;
+                if (relOut > 0) {
+                  b.vx -= relOut * cnx;
+                  b.vy -= relOut * cny;
+                }
+              }
+              if (b.y > floorY - b.r) b.y = floorY - b.r;
+            } else {
+              b.vy += 1080 * sdt;
+              const airDrag = Math.exp(-0.22 * sdt);
+              b.vx *= airDrag;
+              b.vy *= airDrag;
+
+              const spd = Math.hypot(b.vx, b.vy);
+              if (spd > MAX_SPEED) {
+                const k = MAX_SPEED / spd;
+                b.vx *= k; b.vy *= k;
+              }
+
+              b.x += b.vx * sdt;
+              b.y += b.vy * sdt;
+
+              if (b.x < b.r) {
+                b.x = b.r;
+                if (Math.abs(b.vx) > 120) spawnBurst(b.x, b.y, 6, Math.min(190, Math.abs(b.vx) * 0.35));
+                b.vx = Math.abs(b.vx) * 0.72;
+              } else if (b.x > w - b.r) {
+                b.x = w - b.r;
+                if (Math.abs(b.vx) > 120) spawnBurst(b.x, b.y, 6, Math.min(190, Math.abs(b.vx) * 0.35));
+                b.vx = -Math.abs(b.vx) * 0.72;
+              }
+
+              if (b.y < b.r) {
+                b.y = b.r;
+                b.vy = Math.abs(b.vy) * 0.6;
+              } else if (b.y > floorY - b.r) {
+                b.y = floorY - b.r;
+                const impact = Math.abs(b.vy);
+                if (impact > 150) {
+                  spawnBurst(b.x, floorY, Math.min(16, 5 + Math.floor(impact / 95)), Math.min(230, impact * 0.4));
+                  b.vy = -impact * 0.56;
+                  b.vx *= 0.88;
+                } else {
+                  b.vy = 0;
+                  b.vx *= Math.exp(-3.2 * sdt);
+                }
+              }
+            }
+          }
+
+          for (let i = 0; i < snowballs.length; i++) {
+            for (let j = i + 1; j < snowballs.length; j++) {
+              const a = snowballs[i], b = snowballs[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy);
+              const minDist = a.r + b.r;
+              if (dist > 0.001 && dist < minDist) {
+                const nx = dx / dist, ny = dy / dist;
+                const overlap = minDist - dist;
+
+                if (a.tethered && !b.tethered) {
+                  b.x += nx * overlap; b.y += ny * overlap;
+                } else if (b.tethered && !a.tethered) {
+                  a.x -= nx * overlap; a.y -= ny * overlap;
+                } else {
+                  a.x -= nx * overlap * 0.5; a.y -= ny * overlap * 0.5;
+                  b.x += nx * overlap * 0.5; b.y += ny * overlap * 0.5;
+                }
+
+                const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+                const velAlong = rvx * nx + rvy * ny;
+                if (velAlong < 0) {
+                  const restitution = 0.88;
+                  const impactSpeed = Math.abs(velAlong);
+                  if (a.tethered && !b.tethered) {
+                    const imp = -(1 + restitution) * velAlong;
+                    b.vx += imp * nx; b.vy += imp * ny;
+                    a.vx -= imp * 0.25 * nx; a.vy -= imp * 0.25 * ny;
+                  } else if (b.tethered && !a.tethered) {
+                    const imp = -(1 + restitution) * velAlong;
+                    a.vx -= imp * nx; a.vy -= imp * ny;
+                    b.vx += imp * 0.25 * nx; b.vy += imp * 0.25 * ny;
+                  } else {
+                    const imp = -(1 + restitution) * velAlong * 0.5;
+                    a.vx -= imp * nx; a.vy -= imp * ny;
+                    b.vx += imp * nx; b.vy += imp * ny;
+                  }
+                  a.idleTime = 0; b.idleTime = 0;
+                  a.fading = false; b.fading = false;
+                  if (impactSpeed > 70) {
+                    spawnBurst((a.x + b.x) * 0.5, (a.y + b.y) * 0.5,
+                      Math.min(16, 6 + Math.floor(impactSpeed / 80)),
+                      Math.min(220, impactSpeed * 0.45));
+                  }
+                }
+              }
+            }
+          }
+        }
 
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
           f.phase += f.swaySpd * dt;
           f.angle += f.rotSpd * dt;
-
-          if (ptr.active) {
-            const dx = f.x - ptr.x;
-            const dy = f.y - ptr.y;
-            const dSq = dx * dx + dy * dy;
-            if (dSq < rSq && dSq > 1) {
-              const dist = Math.sqrt(dSq);
-              const force = (1 - dist / radius);
-              const push = force * force * 620 * dt;
-              f.vx += (dx / dist) * push + ptr.vx * force * 14 * dt;
-              f.vy += (dy / dist) * push + ptr.vy * force * 14 * dt;
-              f.rotSpd += (dx > 0 ? 1 : -1) * force * 0.25;
-            }
-          }
-
-          f.vx *= Math.pow(0.22, dt);
-          f.vy += (f.baseVy - f.vy) * Math.min(1, dt * 2.4);
-          f.rotSpd *= Math.pow(0.75, dt);
-
-          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp + wind * (0.4 + f.layer * 0.35)) * dt;
+          f.x += (Math.sin(f.phase) * f.swayAmp + wind * (0.4 + f.layer * 0.35)) * dt;
           f.y += f.vy * dt;
 
           if (f.y > h + 20) { flakes[i] = makeFlake(false, f.layer); continue; }
-          if (f.y < -60) f.y = -14;
           if (f.x < -20) f.x = w + 16; else if (f.x > w + 20) f.x = -16;
 
           ctx.globalAlpha = f.alpha;
@@ -1827,12 +2532,39 @@
           }
         }
 
+        for (let i = snowballs.length - 1; i >= 0; i--) {
+          const b = snowballs[i];
+          const spd = Math.hypot(b.vx, b.vy);
+          if (spd > 130) {
+            b.trail.push({ x: b.x, y: b.y });
+            if (b.trail.length > 11) b.trail.shift();
+          } else if (b.trail.length > 0) {
+            b.trail.shift();
+          }
+
+          if (!b.tethered && spd < 22) {
+            b.idleTime += dt;
+            if (b.idleTime > 25) b.fading = true;
+          } else {
+            b.idleTime = 0;
+          }
+
+          if (b.fading) {
+            b.life -= dt * 0.9;
+            if (b.life <= 0) { snowballs.splice(i, 1); continue; }
+          }
+          if (b.tethered) {
+            drawTether(ptr.x, ptr.y, b);
+          }
+          drawSnowball(b);
+        }
+
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
-          b.life -= dt * 1.45;
+          b.life -= dt * 1.65;
           if (b.life <= 0) { bursts.splice(i, 1); continue; }
           b.vx *= Math.pow(0.25, dt);
-          b.vy += 120 * dt;
+          b.vy += 180 * dt;
           b.x += b.vx * dt;
           b.y += b.vy * dt;
           ctx.globalAlpha = b.life;
@@ -1851,8 +2583,14 @@
       toggleBtn.addEventListener('click', () => {
         enabled = !enabled;
         toggleBtn.classList.toggle('off', !enabled);
-        if (!enabled) ctx.clearRect(0, 0, w, h);
-        else lastTime = performance.now();
+        if (!enabled) {
+          releaseGrabbed();
+          snowballs = [];
+          bursts = [];
+          ctx.clearRect(0, 0, w, h);
+        } else {
+          lastTime = performance.now();
+        }
       });
 
       window.addEventListener('resize', resize);
@@ -1862,7 +2600,7 @@
 
     // 8. Перехват и скрытие сторонней плашки хостинга
     (function hideInjectedBadge() {
-      const ownSelector = '.preloader, .scroll-progress, .avatar-backdrop, .aurora-bg, #snow-canvas, .garland-wrap, .topbar, .page, .video-modal, .snowdrifts';
+      const ownSelector = '.preloader, .scroll-progress, .avatar-backdrop, .aurora-bg, #snow-canvas, .garland-wrap, .topbar, .page, .video-modal, .screens-modal, .floating-cta, .snowdrifts';
 
       function conceal(el) {
         if (!el || el.nodeType !== 1) return;
